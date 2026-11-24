@@ -1,0 +1,21 @@
+{
+  "name": "@valuation-studio/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Calculation engine for valuation-studio. Pure TypeScript, no UI dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
