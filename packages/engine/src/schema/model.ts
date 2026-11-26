@@ -23,6 +23,12 @@ const meta = z.object({
   fiscalYearEnd: z.string().regex(/^\d{2}-\d{2}$/, "Expected MM-DD"),
 });
 
+/** Methodology switches that change the numbers, kept in the model so a saved file reproduces. */
+const settings = z.object({
+  /** Cash flows arrive mid-period rather than at period end. */
+  midYearConvention: z.boolean(),
+});
+
 const historicalYear = z.object({
   year: z.number().int().min(1900).max(2200),
   revenue: sourcedNumber,
@@ -143,6 +149,7 @@ const comps = z
 export const modelSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   meta,
+  settings,
   historicals: z.array(historicalYear),
   assumptions,
   wacc,

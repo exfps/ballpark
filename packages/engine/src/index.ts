@@ -2,3 +2,23 @@ export { isoDate, sourced, sourcedNumber } from "./schema/sourced";
 export type { Sourced } from "./schema/sourced";
 export { modelSchema, parseModel, SCHEMA_VERSION } from "./schema/model";
 export type { Model, ParseResult, ValidationIssue } from "./schema/model";
+
+export { ok, err } from "./errors/result";
+export type { Result, EngineError, EngineErrorCode } from "./errors/result";
+
+export { TraceBuilder } from "./trace/trace";
+export type { TraceLine } from "./trace/trace";
+
+export { fiscalPosition, fiscalYearEndIn, daysBetween } from "./discounting/fiscal";
+export type { FiscalPosition } from "./discounting/fiscal";
+export { buildTiming, discountFactor } from "./discounting/discounting";
+export type { Timing } from "./discounting/discounting";
+
+export { project } from "./projections/projections";
+export type { ProjectionRow } from "./projections/projections";
+
+export { gordonGrowth, exitMultiple, impliedGrowth, midYearUplift } from "./terminal/terminal";
+export type { TerminalInputs, TerminalOutcome } from "./terminal/terminal";
+
+export { computeDcf } from "./dcf";
+export type { DcfResult, DcfYear } from "./dcf";
