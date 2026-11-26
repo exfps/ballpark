@@ -2,7 +2,7 @@
 
 An open-source studio for corporate valuation: a discounted cash flow (DCF) model and a comparable-company analysis, built around a calculation engine that is tested separately from any interface.
 
-> **Status: early development.** Only the data model and input validation exist so far. There is no DCF calculation, no comparable-company analysis and no web interface yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
+> **Status: early development.** The data model and the DCF core exist (projections, discounting, terminal value). WACC, the equity bridge, comparable companies, sensitivity tables and the web interface do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
 
 ## Problem
 
@@ -14,7 +14,12 @@ Intended users: finance students and junior analysts.
 
 - A versioned model schema (`packages/engine/src/schema`) written with [Zod](https://zod.dev).
 - A provenance type: every input is `{ value, source, asOf }`, and validation rejects an input with an empty source or an invalid date.
-- Unit tests for the schema (Vitest).
+- `computeDcf`: projections, unlevered free cash flow, discounting with a mid-year toggle and stub-period handling, and terminal value by Gordon growth and by exit multiple. It reports terminal value share of enterprise value and the implied exit multiple and growth rate.
+- A line-item trace: every calculated number is recorded with its formula and the lines it depends on.
+- Errors as values: an impossible model (for example terminal growth at or above the discount rate) returns a typed error, never NaN.
+- 54 unit tests (Vitest). DCF expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md); they are not yet checked against published worked examples.
+
+The discount rate is a parameter of `computeDcf`. Building it from CAPM inputs (WACC) is the next milestone.
 
 ## Technology stack
 
@@ -59,9 +64,7 @@ No environment variables are needed yet. See `.env.example`.
 
 Planned, not implemented:
 
-- Projections, unlevered free cash flow, discounting with mid-year and stub-period handling
 - WACC by CAPM build-up
-- Terminal value by Gordon growth and exit multiple, with cross-checks
 - Enterprise value to equity value bridge, with diluted shares by the treasury stock method
 - Comparable companies: EV/EBITDA, EV/Sales, P/E and summary statistics
 - Sensitivity tables and a football-field chart
@@ -70,7 +73,10 @@ Planned, not implemented:
 
 ## Known limitations
 
-- Nothing is calculated yet.
+- Only enterprise value is calculated. There is no equity value, per-share value or comparable-company analysis yet.
+- The discount rate must be supplied; WACC is not built from the model yet.
+- Net operating losses and a full balance sheet are not modelled.
+- Not yet tested against published worked examples.
 - The planned scope covers non-financial companies only.
 
 ## Data sources and attribution
