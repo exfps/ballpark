@@ -8,7 +8,10 @@ export type EngineErrorCode =
   | "NON_POSITIVE_TERMINAL_CASH_FLOW"
   | "NON_POSITIVE_TERMINAL_EBITDA"
   | "MISSING_BASE_YEAR"
-  | "INVALID_DATE";
+  | "INVALID_DATE"
+  | "INVALID_CAPITAL_STRUCTURE"
+  | "INVALID_ENTERPRISE_VALUE"
+  | "NON_POSITIVE_EQUITY_VALUE";
 
 export type EngineError = { code: EngineErrorCode; message: string };
 
