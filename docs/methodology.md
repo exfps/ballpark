@@ -1,6 +1,6 @@
 # Methodology
 
-Status: covers the DCF core (milestone 1). WACC, the enterprise-to-equity bridge, comparable companies and sensitivity tables are not implemented yet and are not described here.
+Status: covers the DCF core (milestone 1) and WACC, the enterprise-to-equity bridge and diluted shares (milestone 2). Comparable companies and sensitivity tables are not implemented yet and are not described here.
 
 Rates, margins and weights are decimals (0.10 means 10%). Money is in the model's currency and unit.
 
@@ -100,7 +100,51 @@ Errors come back as values with a stable code. No result contains NaN or Infinit
 
 A terminal method that cannot be computed returns its error inside the result; the other method is still reported.
 
-## 5. Worked example (the hand case in the tests)
+## 5. WACC
+
+Computed at the model's target capital structure.
+
+```
+D/E         = (D/V) / (1 - D/V)
+beta        = unlevered beta x (1 + (1 - t) x D/E)        if the input is unlevered (Hamada)
+            = the input as entered                         if the input is levered
+cost of equity         = risk-free + beta x ERP + size premium + country premium
+after-tax cost of debt = pre-tax cost of debt x (1 - t)
+WACC        = (1 - D/V) x cost of equity + D/V x after-tax cost of debt
+```
+
+A levered beta is used as entered and is assumed to already reflect the target structure; it is not re-levered. The tax rate is the projection tax rate, used as the marginal rate for the debt tax shield. A target debt weight of 100% is rejected (`INVALID_CAPITAL_STRUCTURE`) because equity would have no weight and D/E is undefined. Size and country premiums are optional and default to zero. Betas are entered by the user; no beta data is bundled.
+
+Example: unlevered beta 0.9, risk-free 4%, ERP 5%, size 1%, country 0.5%, pre-tax cost of debt 5%, tax 25%, D/V 20%. D/E = 0.25, levered beta = 0.9 x (1 + 0.75 x 0.25) = 1.06875, cost of equity = 10.84375%, after-tax cost of debt = 3.75%, WACC = 0.8 x 10.84375% + 0.2 x 3.75% = 9.425%.
+
+## 6. Enterprise value to equity value
+
+```
+equity value = EV - debt - leases - minority interest - preferred stock + cash + investments
+```
+
+All balance-sheet items are used as entered, each with its own source and date. A negative equity value is reported as is; a per-share value is then refused (`NON_POSITIVE_EQUITY_VALUE`).
+
+### Diluted shares: the treasury stock method
+
+```
+diluted shares = basic + RSUs + sum over option tranches of  count x (1 - strike / price)   [if price > strike]
+price          = equity value / diluted shares
+```
+
+RSUs are counted in full. An option adds shares only when the price exceeds its strike, and then adds the shares left after the exercise proceeds buy back stock at the price.
+
+This looks circular but has an exact solution. Multiplying through, equity value as a function of price is
+
+```
+E(P) = P x (basic + RSUs) + sum over tranches of  count x max(P - strike, 0)
+```
+
+which is continuous, piecewise linear and strictly increasing in P, so exactly one price solves `E(P) = equity value`. The engine adds tranches in order of strike and solves each linear piece, so there is no iteration, no tolerance and no convergence failure. The tests check it against an independent fixed-point iteration, and check that `price x diluted shares` reproduces the equity value.
+
+Limitations: option and RSU terms are entered as aggregate tranches; vesting schedules, performance conditions, convertibles and warrants with special terms are not modelled.
+
+## 7. Worked example (the hand case in the tests)
 
 Fictional company. Base revenue 1,000 (fiscal 2026); growth 10% for three years; EBIT margin 20%; tax 25%; D&A 5% and capex 6% of revenue; NWC 10% of the change in revenue; discount rate 10%; terminal growth 3%; exit multiple 8x. Valuation date 2026-12-31, fiscal year end 12-31.
 
@@ -116,4 +160,4 @@ Years 2 and 3 give UFCF of 158.4 and 174.24, and year-3 EBITDA of 332.75.
 
 For the end-of-period case: Gordon TV 2,563.82 gives a terminal value share of 83.1% and an implied exit multiple of 7.70x; the exit-multiple TV of 2,662 implies perpetual growth of 3.24%.
 
-The expected values in `packages/engine/tests/dcf.test.ts` were produced by a separate script that applies these formulas independently of the engine. They are checks of the engine against the formulas above, not against a published valuation. Reproducing published worked examples is a separate, later milestone.
+The expected values in `packages/engine/tests/dcf.test.ts` and `wacc-bridge.test.ts` were produced by a separate script that applies these formulas independently of the engine. They are checks of the engine against the formulas above, not against a published valuation. Reproducing published worked examples is a separate, later milestone.

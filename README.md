@@ -2,7 +2,7 @@
 
 An open-source studio for corporate valuation: a discounted cash flow (DCF) model and a comparable-company analysis, built around a calculation engine that is tested separately from any interface.
 
-> **Status: early development.** The data model and the DCF core exist (projections, discounting, terminal value). WACC, the equity bridge, comparable companies, sensitivity tables and the web interface do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
+> **Status: early development.** The data model, the DCF core, WACC and the equity bridge exist. Comparable companies, sensitivity tables and the web interface do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
 
 ## Problem
 
@@ -17,9 +17,11 @@ Intended users: finance students and junior analysts.
 - `computeDcf`: projections, unlevered free cash flow, discounting with a mid-year toggle and stub-period handling, and terminal value by Gordon growth and by exit multiple. It reports terminal value share of enterprise value and the implied exit multiple and growth rate.
 - A line-item trace: every calculated number is recorded with its formula and the lines it depends on.
 - Errors as values: an impossible model (for example terminal growth at or above the discount rate) returns a typed error, never NaN.
-- 54 unit tests (Vitest). DCF expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md); they are not yet checked against published worked examples.
+- `computeWacc`: CAPM build-up with beta relevering (Hamada), optional size and country premiums, and target capital-structure weights.
+- `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
+- 80 unit tests (Vitest). Expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md); they are not yet checked against published worked examples.
 
-The discount rate is a parameter of `computeDcf`. Building it from CAPM inputs (WACC) is the next milestone.
+The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
 ## Technology stack
 
@@ -64,8 +66,6 @@ No environment variables are needed yet. See `.env.example`.
 
 Planned, not implemented:
 
-- WACC by CAPM build-up
-- Enterprise value to equity value bridge, with diluted shares by the treasury stock method
 - Comparable companies: EV/EBITDA, EV/Sales, P/E and summary statistics
 - Sensitivity tables and a football-field chart
 - Web interface
@@ -73,8 +73,9 @@ Planned, not implemented:
 
 ## Known limitations
 
-- Only enterprise value is calculated. There is no equity value, per-share value or comparable-company analysis yet.
-- The discount rate must be supplied; WACC is not built from the model yet.
+- There is no comparable-company analysis or sensitivity table yet.
+- Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
+- Betas, rates and premiums are entered by the user; no market data is bundled.
 - Net operating losses and a full balance sheet are not modelled.
 - Not yet tested against published worked examples.
 - The planned scope covers non-financial companies only.

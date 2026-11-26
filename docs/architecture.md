@@ -1,6 +1,6 @@
 # Architecture
 
-Status: design document. `schema/`, `projections/`, `discounting/`, `terminal/`, `trace/`, `errors/` and `dcf.ts` are implemented; the rest is planned.
+Status: design document. `schema/`, `projections/`, `discounting/`, `terminal/`, `wacc/`, `bridge/`, `trace/`, `errors/` and `dcf.ts` are implemented; `comps/` and `sensitivity/` are planned.
 
 ## Principles
 
@@ -15,10 +15,10 @@ Status: design document. `schema/`, `projections/`, `discounting/`, `terminal/`,
 packages/engine/src/
   schema/        Zod schemas, provenance type, model type      (implemented)
   projections/   revenue -> EBIT -> NOPAT -> UFCF                (implemented)
-  wacc/          CAPM build-up, unlever / relever beta
+  wacc/          CAPM build-up, unlever / relever beta           (implemented)
   discounting/   periods, mid-year convention, stub period       (implemented)
   terminal/      Gordon growth, exit multiple, implied cross-checks (implemented)
-  bridge/        EV -> equity value, treasury stock method
+  bridge/        EV -> equity value, treasury stock method      (implemented)
   comps/         multiples and summary statistics
   sensitivity/   WACC x terminal growth grid
   trace/         line-item trace                                 (implemented)
