@@ -20,5 +20,13 @@ export type { ProjectionRow } from "./projections/projections";
 export { gordonGrowth, exitMultiple, impliedGrowth, midYearUplift } from "./terminal/terminal";
 export type { TerminalInputs, TerminalOutcome } from "./terminal/terminal";
 
+export { computeWacc, relever, unlever } from "./wacc/wacc";
+export type { WaccResult } from "./wacc/wacc";
+
+export { treasuryStockPrice } from "./bridge/treasury";
+export type { OptionInput, OptionTranche, TreasuryResult } from "./bridge/treasury";
+export { bridgeToEquity } from "./bridge/bridge";
+export type { BridgeResult } from "./bridge/bridge";
+
 export { computeDcf } from "./dcf";
 export type { DcfResult, DcfYear } from "./dcf";
