@@ -18,6 +18,7 @@ export function validModel() {
       valuationDate: "2026-12-31",
       fiscalYearEnd: "12-31",
     },
+    settings: { midYearConvention: false },
     historicals: [
       { year: 2025, revenue: s(1000), ebit: s(150), da: s(40), capex: s(50) },
     ],
