@@ -1,0 +1,22 @@
+/**
+ * Errors are values. A calculation that cannot produce a meaningful number
+ * returns an error with a stable code, never NaN, Infinity or an exception.
+ */
+export type EngineErrorCode =
+  | "INVALID_DISCOUNT_RATE"
+  | "GROWTH_NOT_BELOW_DISCOUNT_RATE"
+  | "NON_POSITIVE_TERMINAL_CASH_FLOW"
+  | "NON_POSITIVE_TERMINAL_EBITDA"
+  | "MISSING_BASE_YEAR"
+  | "INVALID_DATE";
+
+export type EngineError = { code: EngineErrorCode; message: string };
+
+export type Result<T> = { ok: true; value: T } | { ok: false; error: EngineError };
+
+export const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+
+export const err = <T = never>(code: EngineErrorCode, message: string): Result<T> => ({
+  ok: false,
+  error: { code, message },
+});
