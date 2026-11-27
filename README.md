@@ -21,7 +21,7 @@ Intended users: finance students and junior analysts.
 - `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
 - `computeComps` and `impliedFromComps`: EV/EBITDA, EV/Sales and P/E per peer, summary statistics (mean, median, quartiles) and implied values for a target. Non-positive denominators are excluded with a recorded reason.
 - `sensitivityGrid`: enterprise value over discount rate x terminal growth, or discount rate x exit multiple. Each cell is a full DCF run.
-- 117 tests (Vitest). Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
+- 121 tests (Vitest). Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
 
 The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
@@ -74,7 +74,7 @@ Planned, not implemented:
 
 ## Known limitations
 
-- Comparable-company multiples use basic shares and make no adjustment for size, growth or margin differences. Peer data is entered by the user; none is bundled.
+- Peer market caps use basic shares unless option and RSU data are entered for that peer, and there is no adjustment for size, growth or margin differences. Peer data is entered by the user; none is bundled.
 - There is no user interface yet, so the comps and sensitivity results are available only through the engine's functions.
 - Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
 - Betas, rates and premiums are entered by the user; no market data is bundled.

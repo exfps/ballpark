@@ -189,3 +189,72 @@ describe("schema cross-checks", () => {
     expect(parseModel(m).ok).toBe(false);
   });
 });
+
+describe("peer dilution (treasury stock method at the peer's price)", () => {
+  // Hand case: price 40, 100 basic shares, 5 RSUs.
+  // Options: 20 @ 30 in the money -> 20 x (1 - 30/40) = 5 net shares;
+  //          10 @ 50 out of the money -> 0; 8 @ 40 at the money -> 0.
+  // Diluted shares 110, market cap 4,400. Debt 200, cash 100 -> EV 4,500.
+  // EBITDA 450 -> 10.0x; sales 1,500 -> 3.0x; net income 220 -> 20.0x.
+  const withDilution = (extra: Record<string, unknown>) => {
+    const m = validModel() as unknown as Record<string, any>;
+    m.comps = {
+      peers: [
+        {
+          name: "Peer GGG",
+          ticker: "GGG",
+          price: s(40),
+          sharesOutstanding: s(100),
+          debt: s(200),
+          cash: s(100),
+          ebitda: s(450),
+          sales: s(1500),
+          netIncome: s(220),
+          ...extra,
+        },
+      ],
+      excluded: [],
+    };
+    const parsed = parseModel(m);
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.issues));
+    return computeComps(parsed.model).peers[0]!;
+  };
+
+  it("uses basic shares when no dilution data is given", () => {
+    const r = withDilution({});
+    expect(r.diluted).toBe(false);
+    expect(r.shares).toBe(100);
+    expect(r.marketCap).toBe(4000);
+    expect(r.enterpriseValue).toBe(4100);
+  });
+
+  it("adds RSUs in full and only in-the-money options, net of buyback", () => {
+    const r = withDilution({
+      rsus: s(5),
+      options: [
+        { count: s(20), strike: s(30) },
+        { count: s(10), strike: s(50) },
+        { count: s(8), strike: s(40) },
+      ],
+    });
+    expect(r.diluted).toBe(true);
+    expect(r.shares).toBeCloseTo(110, 12);
+    expect(r.marketCap).toBeCloseTo(4400, 9);
+    expect(r.enterpriseValue).toBeCloseTo(4500, 9);
+    expect(val(r.multiples.evToEbitda as any)).toBeCloseTo(10, 9);
+    expect(val(r.multiples.evToSales as any)).toBeCloseTo(3, 9);
+    expect(val(r.multiples.priceToEarnings as any)).toBeCloseTo(20, 9);
+  });
+
+  it("counts RSUs alone as dilution", () => {
+    const r = withDilution({ rsus: s(10) });
+    expect(r.diluted).toBe(true);
+    expect(r.shares).toBe(110);
+  });
+
+  it("treats an empty option list as supplied data with no dilution", () => {
+    const r = withDilution({ options: [] });
+    expect(r.diluted).toBe(true);
+    expect(r.shares).toBe(100);
+  });
+});

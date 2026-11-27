@@ -179,14 +179,14 @@ These are teaching examples, not independent validation of every code path. Two 
 ## 9. Comparable companies
 
 ```
-market cap = price x shares outstanding
+market cap = price x shares
 EV         = market cap + debt + minority interest + preferred - cash
 EV/EBITDA  = EV / EBITDA
 EV/Sales   = EV / sales
 P/E        = market cap / net income
 ```
 
-Shares outstanding are basic, so peer market caps ignore option and RSU dilution. Peer figures are entered by the user; whether EBITDA and net income are trailing, forward or adjusted is recorded in each input's source note and is not checked by the engine.
+Shares are basic unless a peer has `rsus` or `options` entered. Then they are diluted by the treasury stock method at the peer's own price: RSUs in full, and each in-the-money option tranche adds `count x (1 - strike / price)` shares. The price is known, so there is no circularity and no iteration. Out-of-the-money and at-the-money options add nothing. A peer with neither field keeps basic shares, and the row records which was used. Peer figures are entered by the user; whether EBITDA and net income are trailing, forward or adjusted is recorded in each input's source note and is not checked by the engine.
 
 A multiple whose denominator is zero or negative is not meaningful. It is left out of the statistics and the peer row records `NON_POSITIVE_DENOMINATOR`. It is never shown as zero, infinity or NaN. Peers the user lists under `excluded` stay in the table but do not enter the statistics.
 
@@ -194,7 +194,7 @@ Statistics per multiple: count, mean, median, minimum, maximum, and the 25th and
 
 **Implied valuation of the target.** The peer 25th percentile, median and 75th percentile multiples are applied to the target's own EBITDA, sales and net income. EV/EBITDA and EV/Sales give an enterprise value; P/E gives an equity value. A target metric that is not positive gives no value for that multiple. The low-to-high range is the interquartile range of peer multiples, not a confidence interval. With few peers the percentiles are close to the extremes and say little; the count is reported so this is visible.
 
-Limitations: no adjustment for size, growth or margin differences between peers and the target, no treatment of leases in EV, and no handling of differing fiscal year ends.
+Limitations: option and RSU data are aggregate tranches entered by hand; there is no adjustment for size, growth or margin differences between peers and the target (the interface will show those figures beside each multiple instead); no treatment of leases in EV; and no handling of differing fiscal year ends.
 
 ## 10. Sensitivity grids
 

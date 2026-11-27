@@ -16,3 +16,4 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Tests reproducing printed results from three published worked examples (OpenStax Mayweather, an ICAN preparation page, LIUC Lesson 10), with sources and licences recorded in `docs/methodology.md`.
 - Comparable-company module: peer multiples (EV/EBITDA, EV/Sales, P/E), summary statistics and implied values for a target.
 - Sensitivity grids over discount rate x terminal growth and discount rate x exit multiple, checked against printed rows from a published example.
+- Optional RSU and option data on peers, so peer market caps can be diluted by the treasury stock method.

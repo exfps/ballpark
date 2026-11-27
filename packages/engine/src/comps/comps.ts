@@ -15,7 +15,11 @@ export type PeerRow = {
   ticker: string;
   /** True when the user excluded this peer; its multiples are shown but left out of the statistics. */
   excluded: boolean;
-  /** Price x shares outstanding. Basic shares, so no option or RSU dilution. */
+  /** Shares used for the market cap: diluted when the peer has RSU or option data, otherwise basic. */
+  shares: number;
+  /** True when RSUs or options were supplied and the share count is diluted. */
+  diluted: boolean;
+  /** Price x shares. */
   marketCap: number;
   /** Market cap + debt + minority interest + preferred - cash. */
   enterpriseValue: number;
@@ -75,7 +79,8 @@ export type CompsResult = {
 /**
  * Trading multiples for each peer and summary statistics across them.
  *
- *   market cap = price x shares outstanding
+ *   market cap = price x shares, where shares are basic, or diluted by the
+ *                treasury stock method when the peer has RSU or option data
  *   EV         = market cap + debt + minority interest + preferred - cash
  *   EV/EBITDA  = EV / EBITDA      EV/Sales = EV / sales      P/E = market cap / net income
  *
@@ -91,7 +96,15 @@ export type CompsResult = {
 export function computeComps(model: Model): CompsResult {
   const excluded = new Set(model.comps.excluded);
   const peers: PeerRow[] = model.comps.peers.map((p) => {
-    const marketCap = p.price.value * p.sharesOutstanding.value;
+    // Treasury stock method at the peer's own price: the price is known, so no iteration is needed.
+    const price = p.price.value;
+    const diluted = p.rsus !== undefined || p.options !== undefined;
+    const optionShares = (p.options ?? []).reduce(
+      (sum, o) => (price > o.strike.value ? sum + o.count.value * (1 - o.strike.value / price) : sum),
+      0,
+    );
+    const shares = p.sharesOutstanding.value + (p.rsus?.value ?? 0) + optionShares;
+    const marketCap = price * shares;
     const enterpriseValue =
       marketCap + p.debt.value + (p.minorityInterest?.value ?? 0) + (p.preferred?.value ?? 0) - p.cash.value;
     const divide = (num: number, den: number): PeerMultiple =>
@@ -100,6 +113,8 @@ export function computeComps(model: Model): CompsResult {
       name: p.name,
       ticker: p.ticker,
       excluded: excluded.has(p.ticker),
+      shares,
+      diluted,
       marketCap,
       enterpriseValue,
       multiples: {

@@ -115,6 +115,12 @@ const peer = z.object({
   cash: nonNegativeNumber,
   minorityInterest: nonNegativeNumber.optional(),
   preferred: nonNegativeNumber.optional(),
+  /**
+   * Optional dilution. When either is given the peer's market cap uses diluted
+   * shares by the treasury stock method at the peer's own price.
+   */
+  rsus: nonNegativeNumber.optional(),
+  options: z.array(z.object({ count: nonNegativeNumber, strike: nonNegativeNumber })).optional(),
   ebitda: sourcedNumber,
   sales: sourcedNumber,
   netIncome: sourcedNumber,
