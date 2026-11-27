@@ -13,3 +13,4 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Methodology document with formulas and a worked example.
 - WACC by CAPM build-up with beta relevering, optional size and country premiums.
 - Enterprise value to equity value bridge and value per diluted share by the treasury stock method, solved exactly.
+- Tests reproducing printed results from three published worked examples (OpenStax Mayweather, an ICAN preparation page, LIUC Lesson 10), with sources and licences recorded in `docs/methodology.md`.

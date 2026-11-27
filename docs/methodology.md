@@ -1,6 +1,6 @@
 # Methodology
 
-Status: covers the DCF core (milestone 1) and WACC, the enterprise-to-equity bridge and diluted shares (milestone 2). Comparable companies and sensitivity tables are not implemented yet and are not described here.
+Status: covers the DCF core (milestone 1), WACC, the enterprise-to-equity bridge and diluted shares (milestone 2), and the published examples the engine is checked against (milestone 3). Comparable companies and sensitivity tables are not implemented yet and are not described here.
 
 Rates, margins and weights are decimals (0.10 means 10%). Money is in the model's currency and unit.
 
@@ -160,4 +160,18 @@ Years 2 and 3 give UFCF of 158.4 and 174.24, and year-3 EBITDA of 332.75.
 
 For the end-of-period case: Gordon TV 2,563.82 gives a terminal value share of 83.1% and an implied exit multiple of 7.70x; the exit-multiple TV of 2,662 implies perpetual growth of 3.24%.
 
-The expected values in `packages/engine/tests/dcf.test.ts` and `wacc-bridge.test.ts` were produced by a separate script that applies these formulas independently of the engine. They are checks of the engine against the formulas above, not against a published valuation. Reproducing published worked examples is a separate, later milestone.
+The expected values in `packages/engine/tests/dcf.test.ts` and `wacc-bridge.test.ts` were produced by a separate script that applies these formulas independently of the engine. They are checks of the engine against the formulas above. Checks against published valuations are in section 8.
+
+## 8. Published examples
+
+`packages/engine/tests/published-examples.test.ts` reproduces printed results from published worked examples. Only numbers are transcribed, with the source, licence note and date checked. When a source prints free cash flow directly, revenue stands in for it (margin 100%, no tax, D&A, capex or working capital), so these examples test discounting, terminal value and the equity bridge. They do not test the projection module, because the sources do not publish an operating build.
+
+| Source | What is reproduced | Scope |
+|---|---|---|
+| ICAN preparation page on accountants.ng, "Discounted Cash Flow Valuation of a Business" (updated 2026-11-08) | PV of five flows, terminal value, EV 868.8, equity 718.8, five printed sensitivity rows | Full valuation, standard Gordon growth |
+| OpenStax, Principles of Finance, section 11.3 (Mayweather Inc.; CC BY-NC-SA) | Per-year PVs, terminal value, total 13,554,477, per-share 13.55 | Full valuation, exit multiple on final-year cash flow |
+| LIUC Universita Cattaneo, Corporate Finance, Lesson 10 (2018), slides 28-29 | PV of three flows (6,716.90) and the equity bridge (44,678.36) | Partial |
+
+The LIUC slide discounts its terminal value four years for a three-year forecast and applies no growth step-up. That is the slide's own convention, not standard Gordon growth. The engine does not implement it. The test records the slide's value as arithmetic on its printed formula and states the engine's standard result beside it (enterprise value about 55,612 against the printed 52,517.36). The slide's formula also uses 2,508 and 2,687 for years 2 and 3 where its cash flow table prints 2,507 and 2,688; the printed 6,716.90 follows the formula's figures.
+
+These are teaching examples, not independent validation of every code path. Two of the three are published by a course site and a lecture, and the ICAN page has no named author.

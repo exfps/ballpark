@@ -19,7 +19,7 @@ Intended users: finance students and junior analysts.
 - Errors as values: an impossible model (for example terminal growth at or above the discount rate) returns a typed error, never NaN.
 - `computeWacc`: CAPM build-up with beta relevering (Hamada), optional size and country premiums, and target capital-structure weights.
 - `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
-- 80 unit tests (Vitest). Expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md); they are not yet checked against published worked examples.
+- 90 tests (Vitest). Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
 
 The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
@@ -77,7 +77,8 @@ Planned, not implemented:
 - Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
 - Betas, rates and premiums are entered by the user; no market data is bundled.
 - Net operating losses and a full balance sheet are not modelled.
-- Not yet tested against published worked examples.
+- Published-example checks cover discounting, terminal value and the equity bridge. None tests the projection module, because the sources print free cash flow directly.
+- One published example (LIUC) uses a non-standard terminal value convention and is checked only in part.
 - The planned scope covers non-financial companies only.
 
 ## Data sources and attribution
