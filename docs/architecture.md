@@ -1,6 +1,6 @@
 # Architecture
 
-Status: design document. `schema/`, `projections/`, `discounting/`, `terminal/`, `wacc/`, `bridge/`, `trace/`, `errors/` and `dcf.ts` are implemented; `comps/` and `sensitivity/` are planned.
+Status: design document. `schema/`, `projections/`, `discounting/`, `terminal/`, `wacc/`, `bridge/`, `comps/`, `sensitivity/`, `trace/`, `errors/` and `dcf.ts` are implemented.
 
 ## Principles
 
@@ -19,8 +19,8 @@ packages/engine/src/
   discounting/   periods, mid-year convention, stub period       (implemented)
   terminal/      Gordon growth, exit multiple, implied cross-checks (implemented)
   bridge/        EV -> equity value, treasury stock method      (implemented)
-  comps/         multiples and summary statistics
-  sensitivity/   WACC x terminal growth grid
+  comps/         multiples and summary statistics                (implemented)
+  sensitivity/   WACC x terminal growth or exit multiple grid    (implemented)
   trace/         line-item trace                                 (implemented)
   errors/        typed error results                             (implemented)
   dcf.ts         computeDcf: ties the modules together           (implemented)

@@ -1,6 +1,6 @@
 # Methodology
 
-Status: covers the DCF core (milestone 1), WACC, the enterprise-to-equity bridge and diluted shares (milestone 2), and the published examples the engine is checked against (milestone 3). Comparable companies and sensitivity tables are not implemented yet and are not described here.
+Status: covers the DCF core (milestone 1), WACC, the enterprise-to-equity bridge and diluted shares (milestone 2), the published examples the engine is checked against (milestone 3), and comparable companies and sensitivity grids (milestone 4).
 
 Rates, margins and weights are decimals (0.10 means 10%). Money is in the model's currency and unit.
 
@@ -175,3 +175,29 @@ The expected values in `packages/engine/tests/dcf.test.ts` and `wacc-bridge.test
 The LIUC slide discounts its terminal value four years for a three-year forecast and applies no growth step-up. That is the slide's own convention, not standard Gordon growth. The engine does not implement it. The test records the slide's value as arithmetic on its printed formula and states the engine's standard result beside it (enterprise value about 55,612 against the printed 52,517.36). The slide's formula also uses 2,508 and 2,687 for years 2 and 3 where its cash flow table prints 2,507 and 2,688; the printed 6,716.90 follows the formula's figures.
 
 These are teaching examples, not independent validation of every code path. Two of the three are published by a course site and a lecture, and the ICAN page has no named author.
+
+## 9. Comparable companies
+
+```
+market cap = price x shares outstanding
+EV         = market cap + debt + minority interest + preferred - cash
+EV/EBITDA  = EV / EBITDA
+EV/Sales   = EV / sales
+P/E        = market cap / net income
+```
+
+Shares outstanding are basic, so peer market caps ignore option and RSU dilution. Peer figures are entered by the user; whether EBITDA and net income are trailing, forward or adjusted is recorded in each input's source note and is not checked by the engine.
+
+A multiple whose denominator is zero or negative is not meaningful. It is left out of the statistics and the peer row records `NON_POSITIVE_DENOMINATOR`. It is never shown as zero, infinity or NaN. Peers the user lists under `excluded` stay in the table but do not enter the statistics.
+
+Statistics per multiple: count, mean, median, minimum, maximum, and the 25th and 75th percentiles. Percentiles use linear interpolation at position p x (n - 1) over the sorted values, which is Excel's `PERCENTILE.INC`. A multiple with no usable peers returns `NO_VALID_MULTIPLES`.
+
+**Implied valuation of the target.** The peer 25th percentile, median and 75th percentile multiples are applied to the target's own EBITDA, sales and net income. EV/EBITDA and EV/Sales give an enterprise value; P/E gives an equity value. A target metric that is not positive gives no value for that multiple. The low-to-high range is the interquartile range of peer multiples, not a confidence interval. With few peers the percentiles are close to the extremes and say little; the count is reported so this is visible.
+
+Limitations: no adjustment for size, growth or margin differences between peers and the target, no treatment of leases in EV, and no handling of differing fiscal year ends.
+
+## 10. Sensitivity grids
+
+`sensitivityGrid` returns enterprise value over a grid of discount rates and either terminal growth rates (Gordon method) or exit multiples. Each cell is a complete `computeDcf` run, so a cell is identical to what the main valuation would give at that rate and growth, and the terminal value share is reported per cell. A cell that cannot be computed, for example growth at or above the discount rate, carries its error code and the rest of the grid is still filled. `centredAxis` builds evenly spaced axis values around a centre, rounded to 12 decimals to avoid values like 0.12000000000000001.
+
+The tests compare the grid with the five sensitivity rows printed on the ICAN preparation page (section 8).

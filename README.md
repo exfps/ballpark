@@ -2,7 +2,7 @@
 
 An open-source studio for corporate valuation: a discounted cash flow (DCF) model and a comparable-company analysis, built around a calculation engine that is tested separately from any interface.
 
-> **Status: early development.** The data model, the DCF core, WACC and the equity bridge exist. Comparable companies, sensitivity tables and the web interface do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
+> **Status: early development.** The data model, the DCF core, WACC, the equity bridge, comparable-company multiples and sensitivity grids exist. The web interface does not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
 
 ## Problem
 
@@ -19,7 +19,9 @@ Intended users: finance students and junior analysts.
 - Errors as values: an impossible model (for example terminal growth at or above the discount rate) returns a typed error, never NaN.
 - `computeWacc`: CAPM build-up with beta relevering (Hamada), optional size and country premiums, and target capital-structure weights.
 - `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
-- 90 tests (Vitest). Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
+- `computeComps` and `impliedFromComps`: EV/EBITDA, EV/Sales and P/E per peer, summary statistics (mean, median, quartiles) and implied values for a target. Non-positive denominators are excluded with a recorded reason.
+- `sensitivityGrid`: enterprise value over discount rate x terminal growth, or discount rate x exit multiple. Each cell is a full DCF run.
+- 117 tests (Vitest). Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
 
 The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
@@ -66,14 +68,14 @@ No environment variables are needed yet. See `.env.example`.
 
 Planned, not implemented:
 
-- Comparable companies: EV/EBITDA, EV/Sales, P/E and summary statistics
-- Sensitivity tables and a football-field chart
+- A football-field chart
 - Web interface
 - Later: SEC EDGAR import, scenarios, Excel export, PDF memo
 
 ## Known limitations
 
-- There is no comparable-company analysis or sensitivity table yet.
+- Comparable-company multiples use basic shares and make no adjustment for size, growth or margin differences. Peer data is entered by the user; none is bundled.
+- There is no user interface yet, so the comps and sensitivity results are available only through the engine's functions.
 - Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
 - Betas, rates and premiums are entered by the user; no market data is bundled.
 - Net operating losses and a full balance sheet are not modelled.
