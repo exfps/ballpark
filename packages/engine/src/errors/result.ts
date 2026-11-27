@@ -11,7 +11,10 @@ export type EngineErrorCode =
   | "INVALID_DATE"
   | "INVALID_CAPITAL_STRUCTURE"
   | "INVALID_ENTERPRISE_VALUE"
-  | "NON_POSITIVE_EQUITY_VALUE";
+  | "NON_POSITIVE_EQUITY_VALUE"
+  | "NON_POSITIVE_DENOMINATOR"
+  | "NO_VALID_MULTIPLES"
+  | "INVALID_AXIS";
 
 export type EngineError = { code: EngineErrorCode; message: string };
 

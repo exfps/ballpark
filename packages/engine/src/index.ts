@@ -30,3 +30,17 @@ export type { BridgeResult } from "./bridge/bridge";
 
 export { computeDcf } from "./dcf";
 export type { DcfResult, DcfYear } from "./dcf";
+
+export { computeComps, impliedFromComps, summarise, percentile, MULTIPLE_KINDS } from "./comps/comps";
+export type {
+  CompsResult,
+  ImpliedRange,
+  ImpliedValuation,
+  MultipleKind,
+  MultipleStats,
+  PeerMultiple,
+  PeerRow,
+} from "./comps/comps";
+
+export { sensitivityGrid, centredAxis } from "./sensitivity/sensitivity";
+export type { SensitivityCell, SensitivityGrid } from "./sensitivity/sensitivity";
