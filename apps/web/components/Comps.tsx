@@ -36,7 +36,6 @@ export function Comps({
     <Section
       id="peers"
       title="Comparable companies"
-      deck="Trading multiples of listed peers. Untick a peer to leave it out of the statistics; its row stays visible. Size and margin are shown beside each multiple because peers are rarely like-for-like."
     >
       <div className="tablewrap">
         <table>
@@ -104,7 +103,7 @@ export function Comps({
         </table>
       </div>
       <p className="note">
-        n/m: the denominator is zero or negative, so that peer is left out of that multiple only. Peer market caps use basic shares unless the peer carries option and RSU data. Peer figures are entered by the user; nothing here is live market data.
+        Untick a peer to leave it out of the statistics. n/m: the denominator is zero or negative, so that peer is left out of that multiple only. Peer market caps use basic shares unless option and RSU data are entered. Peer figures are entered by the user; none of it is live market data.
       </p>
       <h3>{model.meta.name} at peer multiples</h3>
       <div className="tablewrap">

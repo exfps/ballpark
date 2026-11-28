@@ -5,9 +5,8 @@ export function Trace({ lines }: { lines: TraceLine[] }) {
   return (
     <section id="audit" aria-labelledby="audit-h">
       <h2 id="audit-h">Audit trail</h2>
-      <p className="deck">Every calculated number with its formula and the lines it depends on. Inputs appear as input.&hellip;</p>
       <details className="trace">
-        <summary>Show {lines.length} lines</summary>
+        <summary>Show {lines.length} lines (formula and dependencies for each; inputs appear as input.*)</summary>
         <div className="tablewrap">
           <table>
             <thead>

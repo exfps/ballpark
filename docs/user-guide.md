@@ -19,8 +19,8 @@ The interface opens on a fictional sample company so every control can be tried 
 ## Sections
 
 - **Projected cash flows**: revenue to unlevered free cash flow, with discount factors and present values.
-- **Terminal value, cross-checked**: both methods side by side, each showing the exit multiple or growth rate it implies.
-- **From enterprise value to a share price**: the claims deducted, cash added, and the dilution from RSUs and options.
+- **Terminal value**: both methods side by side, each showing the exit multiple or growth rate it implies.
+- **Enterprise value to share price**: the claims deducted, cash added, and the dilution from RSUs and options.
 - **Sensitivity**: value per share or enterprise value across discount rates and growth rates or exit multiples. The centre cell is the base case and equals the headline figure.
 - **Comparable companies**: peer multiples with size and margin shown beside them. Untick a peer to leave it out of the statistics. n/m means the multiple is not meaningful for that peer.
 - **Football field**: value per share under each method. DCF bars span one step either way on both axes of the sensitivity grid; peer bars span the 25th to 75th percentile. These are ranges, not confidence intervals.

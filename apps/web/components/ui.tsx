@@ -105,18 +105,15 @@ export function Segmented<T extends string>({
 export function Section({
   id,
   title,
-  deck,
   children,
 }: {
   id: string;
   title: string;
-  deck?: string;
   children: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{title}</h2>
-      {deck ? <p className="deck">{deck}</p> : null}
       {children}
     </section>
   );

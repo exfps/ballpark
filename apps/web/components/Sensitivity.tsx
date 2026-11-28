@@ -13,7 +13,6 @@ export function Sensitivity({ ev, controls }: { ev: Evaluation; controls: Contro
     <Section
       id="sensitivity"
       title="Sensitivity"
-      deck={`${view === "share" ? "Value per share" : "Enterprise value"} across discount rates (rows) and ${isGordon ? "perpetual growth rates" : "exit multiples"} (columns). The centre cell is the base case.`}
     >
       <Segmented<"ev" | "share">
         label="Sensitivity measure"
@@ -27,6 +26,12 @@ export function Sensitivity({ ev, controls }: { ev: Evaluation; controls: Contro
       <div className="tablewrap" style={{ marginTop: 12 }}>
         <table>
           <thead>
+            <tr>
+              <th />
+              <th colSpan={g.columns.length} style={{ textAlign: "center" }}>
+                {isGordon ? "Perpetual growth rate" : "Exit multiple (EV/EBITDA)"}
+              </th>
+            </tr>
             <tr>
               <th>Discount rate</th>
               {g.columns.map((c, j) => (
@@ -54,7 +59,7 @@ export function Sensitivity({ ev, controls }: { ev: Evaluation; controls: Contro
         </table>
       </div>
       <p className="note">
-        n/m means not meaningful, for example growth at or above the discount rate. Every cell is a complete valuation run, so the grid cannot disagree with the headline figure.
+        {view === "share" ? "Value per share." : "Enterprise value."} The centre cell is the base case and equals the headline figure. n/m: not meaningful, for example growth at or above the discount rate. Each cell is a full valuation run.
         {ev.grid.cells[2]?.[2]?.ok ? ` Terminal value share at the base case: ${fmtPct((ev.grid.cells[2]![2] as { terminalValueShare: number }).terminalValueShare)}.` : ""}
       </p>
     </Section>

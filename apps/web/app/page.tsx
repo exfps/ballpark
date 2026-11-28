@@ -78,10 +78,7 @@ export default function Page() {
           )}
           <footer className="foot">
             <p>
-              <b>What this is.</b> A research and analytical tool. It is not investment advice and does not predict returns. Outputs depend entirely on the assumptions entered, and the figures in this sample are invented.
-            </p>
-            <p>
-              <b>Method.</b> Unlevered free cash flow discounted at WACC; terminal value by perpetual growth or exit multiple, both always computed. Dilution by the treasury stock method. Formulas and limitations are in docs/methodology.md.
+              Research tool, not investment advice. Results depend entirely on the assumptions entered, and the figures in this sample are invented. Formulas and limitations are in docs/methodology.md.
             </p>
           </footer>
         </main>

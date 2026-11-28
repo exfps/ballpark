@@ -12,13 +12,12 @@ export function Projections({ ev, model }: { ev: Evaluation; model: Model }) {
     <Section
       id="projections"
       title="Projected cash flows"
-      deck={`Unlevered free cash flow, ${model.meta.currency} ${model.meta.unit}. Revenue to EBIT to NOPAT, then add back D&A and subtract capex and the change in working capital.`}
     >
       <div className="tablewrap">
         <table>
           <thead>
             <tr>
-              <th>Fiscal year</th>
+              <th>{model.meta.currency} {model.meta.unit}</th>
               {yrs.map((y) => (
                 <th key={y.year}>{y.year}E</th>
               ))}
@@ -135,8 +134,7 @@ export function TerminalValue({ ev, controls }: { ev: Evaluation; controls: Cont
   return (
     <Section
       id="terminal"
-      title="Terminal value, cross-checked"
-      deck="Both methods are always computed. Each one implies a value for the other's assumption, which is the quickest test of whether the terminal assumptions are consistent."
+      title="Terminal value"
     >
       <div className="tablewrap">
         <table>
@@ -193,7 +191,7 @@ export function TerminalValue({ ev, controls }: { ev: Evaluation; controls: Cont
       </div>
       {otherErr ? <p className="warn">The other method cannot be computed: {otherErr}</p> : null}
       <p className="note">
-        When most of the value sits in the terminal period, the valuation is mostly an opinion about the long run. Read the share above before the headline number.
+        Both methods are always computed. Terminal value share is the part of enterprise value that comes from beyond the forecast period. Each method implies a value for the other's input: a growth rate for the exit multiple, and a multiple for the growth rate.
       </p>
     </Section>
   );
@@ -211,8 +209,7 @@ export function Bridge({ ev, model }: { ev: Evaluation; model: Model }) {
   return (
     <Section
       id="bridge"
-      title="From enterprise value to a share price"
-      deck="Claims ahead of shareholders come off; cash comes on. Dilution is solved at the price it produces, using the treasury stock method."
+      title="Enterprise value to share price"
     >
       <div className="tablewrap">
         <table>
@@ -255,6 +252,7 @@ export function Bridge({ ev, model }: { ev: Evaluation; model: Model }) {
         </table>
       </div>
       {ev.perShareNote ? <p className="warn">{ev.perShareNote}</p> : null}
+      <p className="note">Diluted shares by the treasury stock method, solved at the price it produces.</p>
     </Section>
   );
 }

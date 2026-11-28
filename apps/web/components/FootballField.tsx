@@ -39,7 +39,6 @@ export function FootballField({ rows, base }: { rows: FootballRow[]; base: numbe
     <Section
       id="football"
       title="Football field"
-      deck="Value per share under each method. Bars span the range shown under each label; ticks mark the median or base case. The dashed line is the headline DCF value."
     >
       <svg className="ff" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Football field chart of value per share by method" style={{ width: "100%", height: "auto" }}>
         {ticks.map((t) => (
@@ -71,7 +70,7 @@ export function FootballField({ rows, base }: { rows: FootballRow[]; base: numbe
         ) : null}
       </svg>
       <p className="note">
-        DCF ranges cover the inner 3 x 3 of the sensitivity grid (discount rate and the terminal input one step each way). Peer ranges are the 25th to 75th percentile of the included peers. The ranges are not confidence intervals.
+        Value per share. Ticks mark the median or base case; the dashed line is the headline DCF value. DCF ranges cover one step either way on both axes of the sensitivity grid. Peer ranges are the 25th to 75th percentile of the included peers. None of these are confidence intervals.
       </p>
     </Section>
   );
