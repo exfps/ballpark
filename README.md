@@ -24,7 +24,7 @@ Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). N
 
 ## What exists today
 
-- `apps/web`: a Next.js interface over the engine. It shows enterprise value, equity value, value per share, terminal value share and the implied exit multiple or growth rate in a bar that stays visible; projected cash flows; both terminal methods side by side; the bridge to a share price; a sensitivity grid; a peer table where peers can be included or excluded; a football field; and the full audit trail. Every input shows its source and date, and an edited input is stamped as entered in the interface, with its previous source kept in the note. It runs entirely in the browser, with no server calls and no stored data.
+- `apps/web`: a Next.js interface over the engine. It shows enterprise value, equity value, value per share, terminal value share and the implied exit multiple or growth rate in a bar that stays visible; projected cash flows; both terminal methods side by side; the bridge to a share price; a sensitivity grid; a peer table where peers can be included or excluded; a football field; and the full audit trail. Every input shows its source and date, and an edited input is stamped as entered in the interface, with its previous source kept in the note. A model can be loaded from and saved to a JSON file (format in [docs/model-format.md](docs/model-format.md)) and the valuation can be exported to an Excel workbook with live formulas. It runs entirely in the browser, with no server calls and no stored data.
 
 - A versioned model schema (`packages/engine/src/schema`) written with [Zod](https://zod.dev).
 - A provenance type: every input is `{ value, source, asOf }`, and validation rejects an input with an empty source or an invalid date.
@@ -35,7 +35,8 @@ Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). N
 - `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
 - `computeComps` and `impliedFromComps`: EV/EBITDA, EV/Sales and P/E per peer, summary statistics (mean, median, quartiles) and implied values for a target. Non-positive denominators are excluded with a recorded reason.
 - `sensitivityGrid`: enterprise value over discount rate x terminal growth, or discount rate x exit multiple. Each cell is a full DCF run.
-- 141 tests (Vitest): 123 for the engine and 18 for the interface logic. Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
+- Excel export (`apps/web/lib/excel`): inputs with their sources, WACC, DCF, equity bridge, both sensitivity grids, peer table and football-field values as formulas, plus a reconciliation sheet against the on-screen figures. Tests have LibreOffice recalculate every formula and compare it with the engine (section 11 of the methodology).
+- 163 tests (Vitest): 123 for the engine and 40 for the interface, model files and Excel export. Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
 
 The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
@@ -43,7 +44,7 @@ The discount rate is a parameter of `computeDcf`; pass it the result of `compute
 
 TypeScript (strict), Zod, Vitest, pnpm workspaces, GitHub Actions. Interface: Next.js 15 and React 19, with hand-drawn SVG for the football field (no charting library) and self-hosted Newsreader and IBM Plex Sans fonts.
 
-Planned: deployment on Vercel.
+Excel export uses [ExcelJS](https://github.com/exceljs/exceljs), loaded only when you click export.
 
 ## Project structure
 
@@ -52,19 +53,23 @@ ballpark/
 ├── packages/engine/    calculation engine (no UI dependencies)
 ├── apps/web/           Next.js interface over the engine
 ├── docs/               architecture, methodology, user guide
-├── examples/           sample models (none yet)
+├── examples/           sample-model.json, a complete fictional model to copy
 └── screenshots/        screenshots of the interface
 ```
 
 ## Installation
 
-Requires Node.js 20 or later and [pnpm](https://pnpm.io).
+Requires Node.js 20 or later (`.nvmrc` pins 22) and [pnpm](https://pnpm.io).
 
 ```bash
 git clone <repository-url>
 cd ballpark
 pnpm install
 ```
+
+## Valuing your own company
+
+Copy `examples/sample-model.json`, replace the values and the sources, and load it with **Load model** in the interface. Every number needs a source and a date; a file that omits them is rejected with the field path. [docs/model-format.md](docs/model-format.md) describes each field.
 
 ## Running the interface
 
@@ -89,15 +94,15 @@ No environment variables are needed yet. See `.env.example`.
 
 Planned, not implemented:
 
-- Loading and saving your own model as JSON in the interface
-- Deployment
-- Web interface
-- Later: SEC EDGAR import, scenarios, Excel export, PDF memo
+- A hosted demo
+- Scenarios (base, bull, bear)
+- Later: SEC EDGAR import, PDF memo
 
 ## Known limitations
 
 - Peer market caps use basic shares unless option and RSU data are entered for that peer, and there is no adjustment for size, growth or margin differences. Peer data is entered by the user; none is bundled.
-- The interface shows only the built-in fictional sample. Edits are kept in memory and lost on reload; there is no import or export of a model yet.
+- Edits are kept in memory and lost on reload unless you save the model file. There is no account or cloud storage.
+- The Excel export fixes the number of option tranches at export time. Its formulas are checked against LibreOffice, not Microsoft Excel itself. The football field is a table, not a chart.
 - The football-field ranges are sensitivity and percentile ranges, not confidence intervals.
 - Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
 - Betas, rates and premiums are entered by the user; no market data is bundled.
@@ -108,7 +113,7 @@ Planned, not implemented:
 
 ## Data sources and attribution
 
-No data is bundled yet. When sample data is added, each input will state its source and retrieval date.
+The only bundled data is the fictional sample company (Meridian Industrial Group and its peers). Its figures are invented and are marked as such in each source field. The engine's published-example tests use printed figures from three teaching sources, credited in section 8 of [docs/methodology.md](docs/methodology.md). No market data is bundled; rates, betas and peer figures are entered by the user with a source and date.
 
 ## Security
 

@@ -1,6 +1,15 @@
 # User guide
 
-The interface opens on a fictional sample company so every control can be tried safely. None of its figures are market data. Loading your own model is not available yet.
+The interface opens on a fictional sample company so every control can be tried safely. None of its figures are market data. To value a real company, load your own model file (see "Your own model" below).
+
+## Your own model
+
+The buttons above the title work with files.
+
+- **Load model** reads a model JSON file. If the file is not valid, nothing changes and the problems are listed with their field paths. The file format is in [model-format.md](model-format.md); `examples/sample-model.json` is a complete example to copy.
+- **Save model** downloads the model as it is now, including any edits you made, so you can come back to it. Nothing is stored in the browser or sent anywhere.
+- **Export to Excel** downloads a workbook of the current valuation. See "Excel export" below.
+- **Back to sample** returns to the built-in fictional company.
 
 ## Reading the page
 
@@ -26,6 +35,12 @@ The interface opens on a fictional sample company so every control can be tried 
 - **Football field**: value per share under each method. DCF bars span one step either way on both axes of the sensitivity grid; peer bars span the 25th to 75th percentile. These are ranges, not confidence intervals.
 - **Audit trail**: every calculated number with its formula and what it depends on.
 
+## Excel export
+
+The workbook has live formulas, so you can change an input in Excel and everything recalculates. Blue cells are inputs; the Inputs sheet keeps each source and date. The terminal value method is a drop-down on the Inputs sheet, and both methods are always calculated on the DCF sheet. The Reconciliation sheet lists the figures Ballpark showed on screen at export next to the workbook's own result for each, so you can see that they agree before you start changing things.
+
+Limits of the file: the number of option tranches is fixed when you export, there is no chart (the football field is a table), and a negative EBIT earns no tax credit. The About sheet repeats these.
+
 ## Limits
 
-This is a research tool. It does not give investment advice. Edits are not saved. See docs/methodology.md for formulas and the limitations of each calculation.
+This is a research tool. It does not give investment advice. Edits are not saved unless you save the model file. See docs/methodology.md for formulas and the limitations of each calculation.

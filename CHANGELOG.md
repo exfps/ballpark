@@ -20,6 +20,14 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Web interface (`apps/web`): key figures bar, projections, terminal value cross-check, equity bridge, sensitivity grid, peer table, football field and audit trail, on a fictional sample model.
 - Optional historical net income in the model schema, used to apply peer P/E multiples to the target.
 
+- Load and save a model as JSON in the interface, with validation errors listed by field path. `examples/sample-model.json` and `docs/model-format.md`.
+- Excel export with live formulas (inputs with sources, WACC, DCF, bridge, sensitivity grids, comps, football-field values, reconciliation). The treasury stock method is solved in closed form inside the workbook. Verified by LibreOffice recalculation against the engine across nine scenarios.
+- `.nvmrc` and a LibreOffice step in CI.
+
+### Changed
+- Interface wording and labels simplified: plain sentence-case labels, no explanatory subtitles under headings.
+- Project renamed from Valuation Studio to Ballpark.
+
 ### Fixed
 - The middle cell of a sensitivity grid is now exactly the base case; the axis centre was previously rounded.
 - The growth-versus-rate error message states percentages instead of raw decimals.

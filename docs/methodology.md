@@ -201,3 +201,18 @@ Limitations: option and RSU data are aggregate tranches entered by hand; there i
 `sensitivityGrid` returns enterprise value over a grid of discount rates and either terminal growth rates (Gordon method) or exit multiples. Each cell is a complete `computeDcf` run, so a cell is identical to what the main valuation would give at that rate and growth, and the terminal value share is reported per cell. A cell that cannot be computed, for example growth at or above the discount rate, carries its error code and the rest of the grid is still filled. `centredAxis` builds evenly spaced axis values around a centre, rounded to 12 decimals to avoid values like 0.12000000000000001.
 
 The tests compare the grid with the five sensitivity rows printed on the ICAN preparation page (section 8).
+
+## 11. Excel export
+
+The workbook is built from the same model as the screen, with every calculation written as a formula rather than a pasted number. Defined names such as `DiscountRate`, `TaxRate` and `Stub` keep the formulas readable.
+
+**Dates and the stub period.** The first fiscal year end after the valuation date, the previous one and the share of the first year still to come are computed with `DATE`, `EOMONTH` and subtraction, matching section 2.
+
+**Treasury stock method without iteration.** The price per share solves price x (base shares + sum of count x max(0, 1 - strike / price)) = equity value. Multiplying out gives equity value = price x base shares + sum of count x max(0, price - strike). The right-hand side is increasing in price and is the largest of a set of straight lines, one for the empty set of options and one for each set made of all tranches with a strike at or below a given strike. So the price is the smallest of (equity value + S) / (base shares + C) over those sets, where C is the number of options in the set and S their total strike proceeds. This needs no sorting and no goal seek, and it gives the engine's answer to rounding error. The Bridge sheet rebuilds diluted shares from the price as a check.
+
+**Sensitivity grids.** Each grid cell is a closed-form enterprise value: the present value of the counted cash flows at that discount rate (a `SUMPRODUCT` over the DCF sheet's cash flow and time rows) plus the discounted terminal value. Per-share cells apply the formula above to that cell's equity value.
+
+**Verification.** `apps/web/tests/excel.test.ts` writes each test workbook twice, once with the engine's numbers stored beside the formulas and once with formulas only. LibreOffice opens the second file, recalculates every formula and saves it, and the test compares each recalculated cell with the engine's number to within 1e-9 relative. Nine scenarios run: both terminal methods, mid-year discounting, a rate override, an unlevered beta with a size premium, no options, a March year end with a mid-year valuation date, three option tranches with a tied strike, and excluded peers. Deliberately breaking a formula (a tax rate, the option candidates, the mid-year uplift in the grids) makes the test fail. The LibreOffice tests are skipped when `soffice` is not installed; CI installs it.
+
+**Limits.** The number of option tranches is fixed at export. Numbers are checked against LibreOffice, not against Microsoft Excel itself; the functions used (`SUMIFS`, `SUMPRODUCT`, `EOMONTH`, `PERCENTILE`, `IFERROR`) behave the same in both, but Excel has not been run here.
+

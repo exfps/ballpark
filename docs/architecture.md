@@ -30,6 +30,8 @@ packages/engine/src/
 
 `apps/web` is a Next.js app that imports the engine as a workspace package and runs it in the browser. It holds the model in React state. `lib/valuation.ts` turns a model and the user's controls into one evaluation (headline figures, sensitivity grids, comps, football-field rows, trace) by calling the engine; components only render it. `lib/edit.ts` applies each edit to a copy of the model and validates it against the schema, so an invalid entry never reaches the engine and the previous valid model is kept. There is no server code, no storage and no network call.
 
+`lib/model-io.ts` reads and writes model files: it parses the text, validates it with the engine's schema and returns either a model or a short list of problems, so a bad file never replaces the model on screen. `lib/excel/` builds the Excel workbook. It is loaded only when the user clicks export, because the spreadsheet library is large. `build.ts` writes each calculation as a formula that mirrors the engine and stores the engine's number as the cached result; `tests/excel.test.ts` then has LibreOffice recalculate every formula from scratch and compares the answers with the engine (see section 11 of the methodology).
+
 ## Persistence
 
-No database. A model is a versioned JSON document validated against the schema on load.
+No database. A model is a versioned JSON document validated against the schema on load (format in model-format.md). The interface saves and loads it as a file the user downloads or picks; it never stores a model itself.
