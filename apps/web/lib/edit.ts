@@ -1,4 +1,4 @@
-import { parseModel, type Model, type ValidationIssue } from "@valuation-studio/engine";
+import { parseModel, type Model, type ValidationIssue } from "@ballpark/engine";
 
 export type EditResult = { ok: true; model: Model } | { ok: false; issues: ValidationIssue[] };
 

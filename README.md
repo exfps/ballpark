@@ -1,12 +1,14 @@
-# valuation-studio
+# Ballpark
 
-An open-source studio for corporate valuation: a discounted cash flow (DCF) model and a comparable-company analysis, built around a calculation engine that is tested separately from any interface.
+An open-source tool for company valuation: a discounted cash flow (DCF) model and a comparable-company analysis, built around a calculation engine that is tested separately from any interface.
+
+The name is deliberate. A valuation is a range, not a point, and the football-field chart is the main output.
 
 > **Status: early development.** The data model, the DCF core, WACC, the equity bridge, comparable-company multiples and sensitivity grids exist. A web interface exists and runs on an illustrative, fictional sample model. Loading your own model, SEC EDGAR import and Excel export do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
 
 ## Problem
 
-Valuations built in spreadsheets tend to mix inputs, logic and outputs in the same cells, and rarely record where a number came from. That makes them hard to audit and hard to reproduce. valuation-studio keeps assumptions, calculations and outputs separate, and requires every input to carry a source and a date.
+Valuations built in spreadsheets tend to mix inputs, logic and outputs in the same cells, and rarely record where a number came from. That makes them hard to audit and hard to reproduce. Ballpark keeps assumptions, calculations and outputs separate, and requires every input to carry a source and a date.
 
 Intended users: finance students and junior analysts.
 
@@ -46,7 +48,7 @@ Planned: deployment on Vercel.
 ## Project structure
 
 ```
-valuation-studio/
+ballpark/
 ├── packages/engine/    calculation engine (no UI dependencies)
 ├── apps/web/           Next.js interface over the engine
 ├── docs/               architecture, methodology, user guide
@@ -60,17 +62,17 @@ Requires Node.js 20 or later and [pnpm](https://pnpm.io).
 
 ```bash
 git clone <repository-url>
-cd valuation-studio
+cd ballpark
 pnpm install
 ```
 
 ## Running the interface
 
 ```bash
-pnpm --filter @valuation-studio/web dev
+pnpm --filter @ballpark/web dev
 ```
 
-Then open http://localhost:3000. For a production build, run `pnpm --filter @valuation-studio/web build` and then `pnpm --filter @valuation-studio/web start`.
+Then open http://localhost:3000. For a production build, run `pnpm --filter @ballpark/web build` and then `pnpm --filter @ballpark/web start`.
 
 ## Testing
 

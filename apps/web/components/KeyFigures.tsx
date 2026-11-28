@@ -1,4 +1,4 @@
-import type { Model } from "@valuation-studio/engine";
+import type { Model } from "@ballpark/engine";
 import type { Controls, Evaluation } from "../lib/valuation";
 import { fmtMultiple, fmtNumber, fmtPct, fmtPrice } from "../lib/format";
 

@@ -10,15 +10,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@ballpark/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@fontsource/ibm-plex-sans':
         specifier: ^5.1.0
         version: 5.3.0
       '@fontsource/newsreader':
         specifier: ^5.1.0
         version: 5.3.0
-      '@valuation-studio/engine':
-        specifier: workspace:*
-        version: link:../../packages/engine
       next:
         specifier: ^15.1.0
         version: 15.5.29(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

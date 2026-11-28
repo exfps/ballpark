@@ -1,8 +1,8 @@
 {
-  "name": "@valuation-studio/web",
+  "name": "@ballpark/web",
   "version": "0.0.0",
   "private": true,
-  "description": "Web interface for valuation-studio.",
+  "description": "Web interface for ballpark.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
@@ -14,7 +14,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.1.0",
     "@fontsource/newsreader": "^5.1.0",
-    "@valuation-studio/engine": "workspace:*",
+    "@ballpark/engine": "workspace:*",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import type { Model } from "@valuation-studio/engine";
+import type { Model } from "@ballpark/engine";
 import { Assumptions } from "../components/Assumptions";
 import { Comps } from "../components/Comps";
 import { FootballField } from "../components/FootballField";

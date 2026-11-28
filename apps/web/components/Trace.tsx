@@ -1,4 +1,4 @@
-import type { TraceLine } from "@valuation-studio/engine";
+import type { TraceLine } from "@ballpark/engine";
 import { fmtNumber } from "../lib/format";
 
 export function Trace({ lines }: { lines: TraceLine[] }) {

@@ -1,5 +1,5 @@
 "use client";
-import type { Model } from "@valuation-studio/engine";
+import type { Model } from "@ballpark/engine";
 import { userEdited } from "../lib/edit";
 import type { Controls, Method } from "../lib/valuation";
 import { fmtPct } from "../lib/format";

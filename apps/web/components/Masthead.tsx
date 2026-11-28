@@ -1,4 +1,4 @@
-import type { Model } from "@valuation-studio/engine";
+import type { Model } from "@ballpark/engine";
 import { fmtDate } from "../lib/format";
 
 export function Masthead({ model, sample }: { model: Model; sample: boolean }) {
@@ -10,8 +10,8 @@ export function Masthead({ model, sample }: { model: Model; sample: boolean }) {
         {sample ? <span className="tag">Illustrative sample &middot; fictional figures</span> : <span>User model</span>}
       </div>
       <div className="masthead">
-        <h1>The Valuation Studio</h1>
-        <div className="tagline">Discounted cash flow and comparable companies, with every number traceable to its source.</div>
+        <h1>Ballpark</h1>
+        <div className="tagline">A DCF and comparable-company valuation tool. Every input carries its source and date.</div>
       </div>
       <div className="rule-double" aria-hidden="true" />
       <div className="subline">

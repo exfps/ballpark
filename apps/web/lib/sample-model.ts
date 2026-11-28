@@ -1,4 +1,4 @@
-import { parseModel, type Model } from "@valuation-studio/engine";
+import { parseModel, type Model } from "@ballpark/engine";
 
 /**
  * Illustrative sample. Every figure below is invented to exercise the

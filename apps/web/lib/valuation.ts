@@ -15,7 +15,7 @@ import {
   type TerminalOutcome,
   type TraceLine,
   type WaccResult,
-} from "@valuation-studio/engine";
+} from "@ballpark/engine";
 
 export type Method = "gordon" | "exit";
 

@@ -1,8 +1,8 @@
 {
-  "name": "@valuation-studio/engine",
+  "name": "@ballpark/engine",
   "version": "0.0.0",
   "private": true,
-  "description": "Calculation engine for valuation-studio. Pure TypeScript, no UI dependencies.",
+  "description": "Calculation engine for ballpark. Pure TypeScript, no UI dependencies.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
