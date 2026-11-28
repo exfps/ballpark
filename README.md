@@ -79,6 +79,16 @@ pnpm --filter @ballpark/web dev
 
 Then open http://localhost:3000. For a production build, run `pnpm --filter @ballpark/web build` and then `pnpm --filter @ballpark/web start`.
 
+## Hosting it as a static site
+
+The interface has no server code, so it can be exported as plain files and served from any static host, including under a sub-path:
+
+```
+BALLPARK_BASE_PATH=/software/ballpark pnpm --filter @ballpark/web build:static
+```
+
+The site is written to `apps/web/out/`. Copy its contents into the folder your host serves at that path (here, `software/ballpark/`). Leave `BALLPARK_BASE_PATH` unset to serve from the root of a host. The page loads its fonts and scripts from the same folder and makes no network requests.
+
 ## Testing
 
 ```bash

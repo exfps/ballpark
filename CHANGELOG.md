@@ -23,6 +23,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Load and save a model as JSON in the interface, with validation errors listed by field path. `examples/sample-model.json` and `docs/model-format.md`.
 - Excel export with live formulas (inputs with sources, WACC, DCF, bridge, sensitivity grids, comps, football-field values, reconciliation). The treasury stock method is solved in closed form inside the workbook. Verified by LibreOffice recalculation against the engine across nine scenarios.
 - `.nvmrc` and a LibreOffice step in CI.
+- Static export (`pnpm --filter @ballpark/web build:static`) with a configurable base path (`BALLPARK_BASE_PATH`), so the interface can be hosted from a sub-path such as `/software/ballpark`.
 
 ### Changed
 - Interface wording and labels simplified: plain sentence-case labels, no explanatory subtitles under headings.

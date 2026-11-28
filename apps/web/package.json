@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:static": "BALLPARK_STATIC=1 next build"
   },
   "dependencies": {
     "@ballpark/engine": "workspace:*",
