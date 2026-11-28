@@ -6,10 +6,12 @@ import { Comps } from "../components/Comps";
 import { FootballField } from "../components/FootballField";
 import { KeyFigures } from "../components/KeyFigures";
 import { Masthead } from "../components/Masthead";
+import { ModelFile } from "../components/ModelFile";
 import { Sensitivity } from "../components/Sensitivity";
 import { Trace } from "../components/Trace";
 import { Bridge, Projections, TerminalValue } from "../components/ValuationSections";
 import { edit } from "../lib/edit";
+import { modelFileName, readModelText, writeModelText } from "../lib/model-io";
 import { loadSample } from "../lib/sample-model";
 import { evaluate, type Controls } from "../lib/valuation";
 
@@ -17,6 +19,9 @@ export default function Page() {
   const [model, setModel] = useState<Model>(() => loadSample());
   const [controls, setControls] = useState<Controls>({ method: "gordon", rateOverride: null });
   const [rejected, setRejected] = useState<string | null>(null);
+  const [isSample, setIsSample] = useState(true);
+  const [loadProblems, setLoadProblems] = useState<string[]>([]);
+  const [loadedName, setLoadedName] = useState<string | null>(null);
 
   const result = useMemo(() => evaluate(model, controls), [model, controls]);
 
@@ -28,6 +33,38 @@ export default function Page() {
     } else {
       setRejected(r.issues.map((i) => `${i.path}: ${i.message}`).join("; "));
     }
+  };
+
+  const loadFile = (text: string, fileName: string) => {
+    const r = readModelText(text);
+    if (r.ok) {
+      setModel(r.model);
+      setControls({ method: "gordon", rateOverride: null });
+      setIsSample(false);
+      setLoadedName(fileName);
+      setLoadProblems([]);
+      setRejected(null);
+    } else {
+      setLoadProblems([`Could not load ${fileName}. The model on screen is unchanged.`, ...r.problems]);
+    }
+  };
+
+  const saveFile = () => {
+    const url = URL.createObjectURL(new Blob([writeModelText(model)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = modelFileName(model);
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const resetToSample = () => {
+    setModel(loadSample());
+    setControls({ method: "gordon", rateOverride: null });
+    setIsSample(true);
+    setLoadedName(null);
+    setLoadProblems([]);
+    setRejected(null);
   };
 
   const toggleExcluded = (ticker: string) =>
@@ -43,7 +80,20 @@ export default function Page() {
 
   return (
     <>
-      <Masthead model={model} sample />
+      <Masthead
+        model={model}
+        sample={isSample}
+        loadedName={loadedName}
+        actions={<ModelFile isSample={isSample} onLoad={loadFile} onSave={saveFile} onReset={resetToSample} />}
+      />
+      {loadProblems.length > 0 ? (
+        <div className="wrap">
+          <div className="err" role="alert">
+            <p style={{ margin: 0 }}>{loadProblems[0]}</p>
+            <ul>{loadProblems.slice(1).map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+        </div>
+      ) : null}
       {result.ok ? <KeyFigures ev={result.value} controls={controls} model={model} /> : null}
       <div className="wrap layout">
         <Assumptions
@@ -78,7 +128,7 @@ export default function Page() {
           )}
           <footer className="foot">
             <p>
-              Research tool, not investment advice. Results depend entirely on the assumptions entered, and the figures in this sample are invented. Formulas and limitations are in docs/methodology.md.
+              Research tool, not investment advice. Results depend entirely on the assumptions entered.{isSample ? " The figures in this sample are invented." : ""} Formulas and limitations are in docs/methodology.md.
             </p>
           </footer>
         </main>

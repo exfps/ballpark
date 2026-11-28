@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Meridian Industrial Group",
+    "ticker": "MRDN",
+    "currency": "USD",
+    "unit": "millions",
+    "valuationDate": "2026-12-31",
+    "fiscalYearEnd": "12-31"
+  },
+  "settings": {
+    "midYearConvention": false
+  },
+  "historicals": [
+    {
+      "year": 2024,
+      "revenue": {
+        "value": 3720,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "ebit": {
+        "value": 612,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "da": {
+        "value": 150,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "capex": {
+        "value": 168,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "netIncome": {
+        "value": 402,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    },
+    {
+      "year": 2025,
+      "revenue": {
+        "value": 3950,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "ebit": {
+        "value": 668,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "da": {
+        "value": 158,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "capex": {
+        "value": 176,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "netIncome": {
+        "value": 441,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    },
+    {
+      "year": 2026,
+      "revenue": {
+        "value": 4200,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "ebit": {
+        "value": 714,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "da": {
+        "value": 168,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "capex": {
+        "value": 189,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "netIncome": {
+        "value": 476,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    }
+  ],
+  "assumptions": {
+    "years": 5,
+    "revenueGrowth": [
+      {
+        "value": 0.065,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.06,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.055,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.05,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.045,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    ],
+    "ebitMargin": [
+      {
+        "value": 0.175,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.18,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.185,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.185,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      {
+        "value": 0.185,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    ],
+    "daPctRevenue": {
+      "value": 0.04,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "capexPctRevenue": {
+      "value": 0.045,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "nwcPctIncrementalRevenue": {
+      "value": 0.12,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "taxRate": {
+      "value": 0.24,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    }
+  },
+  "wacc": {
+    "riskFree": {
+      "value": 0.042,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "equityRiskPremium": {
+      "value": 0.05,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "beta": {
+      "kind": "levered",
+      "value": {
+        "value": 0.95,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    },
+    "preTaxCostOfDebt": {
+      "value": 0.052,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "targetDebtToCapital": {
+      "value": 0.2,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    }
+  },
+  "terminal": {
+    "growth": {
+      "value": 0.025,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "exitMultiple": {
+      "value": 11,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    }
+  },
+  "bridge": {
+    "debt": {
+      "value": 1800,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "leases": {
+      "value": 250,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "minorityInterest": {
+      "value": 40,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "preferred": {
+      "value": 0,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "cash": {
+      "value": 620,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "investments": {
+      "value": 80,
+      "source": "Illustrative sample (fictional)",
+      "asOf": "2026-11-27"
+    },
+    "shares": {
+      "basic": {
+        "value": 410,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      },
+      "options": [
+        {
+          "count": {
+            "value": 6,
+            "source": "Illustrative sample (fictional)",
+            "asOf": "2026-11-27"
+          },
+          "strike": {
+            "value": 18,
+            "source": "Illustrative sample (fictional)",
+            "asOf": "2026-11-27"
+          }
+        },
+        {
+          "count": {
+            "value": 3,
+            "source": "Illustrative sample (fictional)",
+            "asOf": "2026-11-27"
+          },
+          "strike": {
+            "value": 32,
+            "source": "Illustrative sample (fictional)",
+            "asOf": "2026-11-27"
+          }
+        }
+      ],
+      "rsus": {
+        "value": 4,
+        "source": "Illustrative sample (fictional)",
+        "asOf": "2026-11-27"
+      }
+    }
+  },
+  "comps": {
+    "peers": [
+      {
+        "name": "Alder Machinery",
+        "ticker": "ALDR",
+        "price": {
+          "value": 52.4,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 220,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 1500,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 310,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "ebitda": {
+          "value": 1010,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 5600,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": 640,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      },
+      {
+        "name": "Brandt Components",
+        "ticker": "BRNT",
+        "price": {
+          "value": 31.8,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 480,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 2100,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 450,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "rsus": {
+          "value": 6,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "options": [
+          {
+            "count": {
+              "value": 12,
+              "source": "Illustrative sample (fictional)",
+              "asOf": "2026-11-27"
+            },
+            "strike": {
+              "value": 24,
+              "source": "Illustrative sample (fictional)",
+              "asOf": "2026-11-27"
+            }
+          }
+        ],
+        "ebitda": {
+          "value": 1500,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 7900,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": 810,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      },
+      {
+        "name": "Calloway Systems",
+        "ticker": "CLWY",
+        "price": {
+          "value": 78.2,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 150,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 600,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 520,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "ebitda": {
+          "value": 720,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 3600,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": 430,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      },
+      {
+        "name": "Dunmore Controls",
+        "ticker": "DNMR",
+        "price": {
+          "value": 24.1,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 390,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 2600,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 240,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "ebitda": {
+          "value": 1180,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 6300,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": 205,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      },
+      {
+        "name": "Easton Dynamics",
+        "ticker": "ESTN",
+        "price": {
+          "value": 44.9,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 260,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 900,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 380,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "ebitda": {
+          "value": 960,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 4700,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": 560,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      },
+      {
+        "name": "Fairhaven Tools",
+        "ticker": "FRHV",
+        "price": {
+          "value": 18.6,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sharesOutstanding": {
+          "value": 340,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "debt": {
+          "value": 1700,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "cash": {
+          "value": 150,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "ebitda": {
+          "value": 540,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "sales": {
+          "value": 3900,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        },
+        "netIncome": {
+          "value": -35,
+          "source": "Illustrative sample (fictional)",
+          "asOf": "2026-11-27"
+        }
+      }
+    ],
+    "excluded": [
+      "DNMR"
+    ]
+  }
+}
