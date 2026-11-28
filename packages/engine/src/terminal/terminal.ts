@@ -45,7 +45,7 @@ export function gordonGrowth(i: TerminalInputs): Result<TerminalOutcome> {
   if (i.growth >= i.rate) {
     return err(
       "GROWTH_NOT_BELOW_DISCOUNT_RATE",
-      `Terminal growth (${i.growth}) must be below the discount rate (${i.rate})`,
+      `Terminal growth (${(i.growth * 100).toFixed(2)}%) must be below the discount rate (${(i.rate * 100).toFixed(2)}%)`,
     );
   }
   if (i.finalUfcf <= 0) {

@@ -15,6 +15,10 @@ describe("centredAxis", () => {
     expect(centredAxis(0.13, 0.01, 2)).toEqual([0.11, 0.12, 0.13, 0.14, 0.15]);
     expect(centredAxis(0.04, 0.005, 1)).toEqual([0.035, 0.04, 0.045]);
   });
+  it("returns the centre exactly, even when it is not a round number", () => {
+    const wacc = 0.0795123456789012;
+    expect(centredAxis(wacc, 0.005, 2)[2]).toBe(wacc);
+  });
   it("returns just the centre for zero steps", () => {
     expect(centredAxis(0.1, 0.01, 0)).toEqual([0.1]);
   });

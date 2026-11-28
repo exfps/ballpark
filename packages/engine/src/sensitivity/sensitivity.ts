@@ -49,13 +49,15 @@ export function sensitivityGrid(
 }
 
 /**
- * Evenly spaced axis values centred on `centre`: centre +/- step x k. Values are
- * rounded to 12 decimals so 0.13 - 0.01 does not come out as 0.12000000000000001.
+ * Evenly spaced axis values centred on `centre`: centre +/- step x k. Values off
+ * centre are rounded to 12 decimals so 0.13 - 0.01 does not come out as
+ * 0.12000000000000001. The centre itself is returned unchanged.
  */
 export function centredAxis(centre: number, step: number, stepsEachSide: number): number[] {
   const out: number[] = [];
   for (let k = -stepsEachSide; k <= stepsEachSide; k++) {
-    out.push(Number((centre + step * k).toFixed(12)));
+    // The centre is returned exactly so the middle cell of a grid is bit-for-bit the base case.
+    out.push(k === 0 ? centre : Number((centre + step * k).toFixed(12)));
   }
   return out;
 }

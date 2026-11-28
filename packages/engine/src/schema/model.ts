@@ -35,6 +35,8 @@ const historicalYear = z.object({
   ebit: sourcedNumber,
   da: nonNegativeNumber,
   capex: nonNegativeNumber,
+  /** Optional. Needed only to apply peer P/E multiples to the target. */
+  netIncome: sourcedNumber.optional(),
 });
 
 const assumptions = z

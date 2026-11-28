@@ -157,3 +157,14 @@ describe("cross-field rules", () => {
     expect(paths).toContain("meta.fiscalYearEnd");
   });
 });
+
+describe("historical net income", () => {
+  it("is optional and, when given, must carry provenance", () => {
+    const ok = validModel() as unknown as Record<string, any>;
+    ok.historicals[0].netIncome = { value: 90, source: "Test", asOf: "2026-11-27" };
+    expect(parseModel(ok).ok).toBe(true);
+    const bad = validModel() as unknown as Record<string, any>;
+    bad.historicals[0].netIncome = { value: 90, source: "", asOf: "2026-11-27" };
+    expect(parseModel(bad).ok).toBe(false);
+  });
+});
