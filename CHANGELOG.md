@@ -17,3 +17,9 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Comparable-company module: peer multiples (EV/EBITDA, EV/Sales, P/E), summary statistics and implied values for a target.
 - Sensitivity grids over discount rate x terminal growth and discount rate x exit multiple, checked against printed rows from a published example.
 - Optional RSU and option data on peers, so peer market caps can be diluted by the treasury stock method.
+- Web interface (`apps/web`): key figures bar, projections, terminal value cross-check, equity bridge, sensitivity grid, peer table, football field and audit trail, on a fictional sample model.
+- Optional historical net income in the model schema, used to apply peer P/E multiples to the target.
+
+### Fixed
+- The middle cell of a sensitivity grid is now exactly the base case; the axis centre was previously rounded.
+- The growth-versus-rate error message states percentages instead of raw decimals.

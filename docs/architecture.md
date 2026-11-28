@@ -26,6 +26,10 @@ packages/engine/src/
   dcf.ts         computeDcf: ties the modules together           (implemented)
 ```
 
+## Web interface
+
+`apps/web` is a Next.js app that imports the engine as a workspace package and runs it in the browser. It holds the model in React state. `lib/valuation.ts` turns a model and the user's controls into one evaluation (headline figures, sensitivity grids, comps, football-field rows, trace) by calling the engine; components only render it. `lib/edit.ts` applies each edit to a copy of the model and validates it against the schema, so an invalid entry never reaches the engine and the previous valid model is kept. There is no server code, no storage and no network call.
+
 ## Persistence
 
 No database. A model is a versioned JSON document validated against the schema on load.

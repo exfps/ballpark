@@ -1,3 +1,31 @@
 # User guide
 
-Status: placeholder. There is no user interface yet.
+The interface opens on a fictional sample company so every control can be tried safely. None of its figures are market data. Loading your own model is not available yet.
+
+## Reading the page
+
+**The bar at the top** stays in view. It shows enterprise value, equity value, value per share, the terminal value share of enterprise value, and the implied cross-check for the terminal method you chose. Read the terminal value share before the headline number: when most of the value sits beyond the forecast, the result is mostly a view about the long run.
+
+**Assumptions (left, or below the results on a narrow screen).**
+- Method: perpetual growth or exit multiple. Both are always computed; this chooses which one drives the headline.
+- Mid-year discounting: treats each year's cash flow as arriving mid-year.
+- Discount rate: WACC built from the cost-of-capital inputs, or an override you enter.
+- Every input shows its source and date underneath. When you change an input, its source becomes "Entered in the interface" with today's date, and the previous source stays in the note.
+
+**Entering numbers.** Type and press Enter or leave the field. Percentages are entered as percentages (type 2.5 for 2.5%). An entry that is not a number is reverted. An entry the model rejects, such as a tax rate above 100%, is refused with the reason and the previous value kept.
+
+**If the valuation cannot be computed.** For example, perpetual growth at or above the discount rate. The page says so and names the cause instead of showing a number. Fix the assumption and the results return.
+
+## Sections
+
+- **Projected cash flows**: revenue to unlevered free cash flow, with discount factors and present values.
+- **Terminal value, cross-checked**: both methods side by side, each showing the exit multiple or growth rate it implies.
+- **From enterprise value to a share price**: the claims deducted, cash added, and the dilution from RSUs and options.
+- **Sensitivity**: value per share or enterprise value across discount rates and growth rates or exit multiples. The centre cell is the base case and equals the headline figure.
+- **Comparable companies**: peer multiples with size and margin shown beside them. Untick a peer to leave it out of the statistics. n/m means the multiple is not meaningful for that peer.
+- **Football field**: value per share under each method. DCF bars span one step either way on both axes of the sensitivity grid; peer bars span the 25th to 75th percentile. These are ranges, not confidence intervals.
+- **Audit trail**: every calculated number with its formula and what it depends on.
+
+## Limits
+
+This is a research tool. It does not give investment advice. Edits are not saved. See docs/methodology.md for formulas and the limitations of each calculation.
