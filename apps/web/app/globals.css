@@ -170,3 +170,5 @@ td.formula { color: var(--ink-2); max-width: 420px; white-space: normal; text-al
 .filebar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 div.err { font-size: 13px; border-left: 3px solid currentColor; padding: 8px 12px; margin: 12px 0 0; }
 div.err ul { margin: 6px 0 0; padding-left: 18px; font-weight: 400; }
+.filebar button:disabled { opacity: .45; cursor: default; }
+.filebar button:disabled:hover { background: transparent; color: inherit; }

@@ -6,10 +6,13 @@ type Props = {
   onLoad: (text: string, fileName: string) => void;
   onSave: () => void;
   onReset: () => void;
+  onExport: () => void;
+  canExport: boolean;
+  exporting: boolean;
 };
 
 /** Load, save and reset controls for the model file. */
-export function ModelFile({ isSample, onLoad, onSave, onReset }: Props) {
+export function ModelFile({ isSample, onLoad, onSave, onReset, onExport, canExport, exporting }: Props) {
   const input = useRef<HTMLInputElement>(null);
 
   const pick = async (file: File | undefined) => {
@@ -23,6 +26,9 @@ export function ModelFile({ isSample, onLoad, onSave, onReset }: Props) {
     <div className="filebar">
       <button type="button" onClick={() => input.current?.click()}>Load model</button>
       <button type="button" onClick={onSave}>Save model</button>
+      <button type="button" onClick={onExport} disabled={!canExport || exporting}>
+        {exporting ? "Preparing..." : "Export to Excel"}
+      </button>
       {isSample ? null : <button type="button" onClick={onReset}>Back to sample</button>}
       <input
         ref={input}

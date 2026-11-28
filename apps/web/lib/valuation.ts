@@ -68,13 +68,13 @@ export type EvaluationResult =
 
 const failure = (code: string, message: string): EvaluationResult => ({ ok: false, code, message });
 
-function perShareFor(model: Model, enterpriseValue: number): number | null {
+export function perShareFor(model: Model, enterpriseValue: number): number | null {
   const b = bridgeToEquity(model, enterpriseValue);
   if (!b.ok || !b.value.perShare.ok) return null;
   return b.value.perShare.value.price;
 }
 
-function buildGrid(model: Model, method: Method, rate: number): Grid | null {
+export function buildGrid(model: Model, method: Method, rate: number): Grid | null {
   const rates = centredAxis(rate, 0.005, 2);
   const centre = method === "gordon" ? model.terminal.growth.value : model.terminal.exitMultiple.value;
   const columns = method === "gordon" ? centredAxis(centre, 0.005, 2) : centredAxis(centre, 1, 2);

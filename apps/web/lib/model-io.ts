@@ -45,3 +45,8 @@ export function modelFileName(model: Model): string {
     .replace(/^-+|-+$/g, "");
   return `${slug || "model"}-${model.meta.valuationDate}.json`;
 }
+
+/** The same name as the JSON file, for the Excel export. */
+export function workbookFileName(model: Model): string {
+  return modelFileName(model).replace(/\.json$/, ".xlsx");
+}

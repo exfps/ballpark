@@ -11,7 +11,7 @@ import { Sensitivity } from "../components/Sensitivity";
 import { Trace } from "../components/Trace";
 import { Bridge, Projections, TerminalValue } from "../components/ValuationSections";
 import { edit } from "../lib/edit";
-import { modelFileName, readModelText, writeModelText } from "../lib/model-io";
+import { modelFileName, readModelText, workbookFileName, writeModelText } from "../lib/model-io";
 import { loadSample } from "../lib/sample-model";
 import { evaluate, type Controls } from "../lib/valuation";
 
@@ -22,6 +22,7 @@ export default function Page() {
   const [isSample, setIsSample] = useState(true);
   const [loadProblems, setLoadProblems] = useState<string[]>([]);
   const [loadedName, setLoadedName] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const result = useMemo(() => evaluate(model, controls), [model, controls]);
 
@@ -58,6 +59,34 @@ export default function Page() {
     URL.revokeObjectURL(url);
   };
 
+  const exportExcel = async () => {
+    setExporting(true);
+    try {
+      // Loaded on demand: the Excel library is large and most visits never export.
+      const { buildWorkbook, workbookBytes } = await import("../lib/excel/build");
+      const built = await buildWorkbook(model, controls, { generatedOn: new Date().toISOString().slice(0, 10) });
+      if (!built.ok) {
+        setLoadProblems([`Could not export to Excel: ${built.message}`]);
+        return;
+      }
+      const bytes = await workbookBytes(built.workbook);
+      const blob = new Blob([bytes as BlobPart], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = workbookFileName(model);
+      a.click();
+      URL.revokeObjectURL(url);
+      setLoadProblems([]);
+    } catch (e) {
+      setLoadProblems([`Could not export to Excel: ${e instanceof Error ? e.message : "unknown error"}`]);
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const resetToSample = () => {
     setModel(loadSample());
     setControls({ method: "gordon", rateOverride: null });
@@ -84,7 +113,7 @@ export default function Page() {
         model={model}
         sample={isSample}
         loadedName={loadedName}
-        actions={<ModelFile isSample={isSample} onLoad={loadFile} onSave={saveFile} onReset={resetToSample} />}
+        actions={<ModelFile isSample={isSample} onLoad={loadFile} onSave={saveFile} onReset={resetToSample} onExport={() => void exportExcel()} canExport={result.ok} exporting={exporting} />}
       />
       {loadProblems.length > 0 ? (
         <div className="wrap">
