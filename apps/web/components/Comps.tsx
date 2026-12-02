@@ -1,6 +1,6 @@
 "use client";
 import type { Model } from "@ballpark/engine";
-import type { Evaluation } from "../lib/valuation";
+import type { Evaluation } from "@ballpark/engine";
 import { fmtMultiple, fmtNumber, fmtPct } from "../lib/format";
 import { Section } from "./ui";
 

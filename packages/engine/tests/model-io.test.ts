@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { MAX_MODEL_BYTES, modelFileName, readModelText, writeModelText } from "../lib/model-io";
-import { loadSample, SAMPLE_INPUT } from "../lib/sample-model";
-import { evaluate } from "../lib/valuation";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { MAX_MODEL_BYTES, evaluate, modelFileName, readModelText, writeModelText } from "../src";
+
+const exampleText = readFileSync(resolve(__dirname, "../../../examples/sample-model.json"), "utf8");
+const SAMPLE_INPUT = JSON.parse(exampleText);
+
+function loadSample() {
+  const r = readModelText(exampleText);
+  if (!r.ok) throw new Error(r.problems.join("; "));
+  return r.model;
+}
 
 describe("readModelText", () => {
   it("round-trips the sample model without changing the valuation", () => {

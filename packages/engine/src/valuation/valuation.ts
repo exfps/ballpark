@@ -1,21 +1,12 @@
-import {
-  bridgeToEquity,
-  centredAxis,
-  computeComps,
-  computeDcf,
-  computeWacc,
-  impliedFromComps,
-  sensitivityGrid,
-  treasuryStockPrice,
-  type BridgeResult,
-  type CompsResult,
-  type DcfResult,
-  type ImpliedValuation,
-  type Model,
-  type TerminalOutcome,
-  type TraceLine,
-  type WaccResult,
-} from "@ballpark/engine";
+import { bridgeToEquity, type BridgeResult } from "../bridge/bridge";
+import { treasuryStockPrice } from "../bridge/treasury";
+import { computeComps, impliedFromComps, type CompsResult, type ImpliedValuation } from "../comps/comps";
+import { computeDcf, type DcfResult } from "../dcf";
+import type { Model } from "../schema/model";
+import { centredAxis, sensitivityGrid } from "../sensitivity/sensitivity";
+import type { TerminalOutcome } from "../terminal/terminal";
+import type { TraceLine } from "../trace/trace";
+import { computeWacc, type WaccResult } from "../wacc/wacc";
 
 export type Method = "gordon" | "exit";
 

@@ -1,13 +1,19 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Model } from "@ballpark/engine";
 import ExcelJS from "exceljs";
-import { buildWorkbook, workbookBytes } from "../lib/excel/build";
-import { loadSample } from "../lib/sample-model";
-import type { Controls } from "../lib/valuation";
+import { readModelText, type Controls, type Model } from "@ballpark/engine";
+import { buildWorkbook, workbookBytes } from "../src";
+
+const exampleText = readFileSync(resolve(__dirname, "../../../examples/sample-model.json"), "utf8");
+
+function loadSample(): Model {
+  const r = readModelText(exampleText);
+  if (!r.ok) throw new Error(r.problems.join("; "));
+  return r.model;
+}
 
 const TODAY = "2026-11-28";
 const gordon: Controls = { method: "gordon", rateOverride: null };

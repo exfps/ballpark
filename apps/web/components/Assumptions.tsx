@@ -1,7 +1,7 @@
 "use client";
 import type { Model } from "@ballpark/engine";
 import { userEdited } from "../lib/edit";
-import type { Controls, Method } from "../lib/valuation";
+import type { Controls, Method } from "@ballpark/engine";
 import { fmtPct } from "../lib/format";
 import { Field, NumInput, Segmented, provText } from "./ui";
 

@@ -1,4 +1,4 @@
-import type { FootballRow } from "../lib/valuation";
+import type { FootballRow } from "@ballpark/engine";
 import { fmtPrice } from "../lib/format";
 import { Section } from "./ui";
 

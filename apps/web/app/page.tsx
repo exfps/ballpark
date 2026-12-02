@@ -11,9 +11,8 @@ import { Sensitivity } from "../components/Sensitivity";
 import { Trace } from "../components/Trace";
 import { Bridge, Projections, TerminalValue } from "../components/ValuationSections";
 import { edit } from "../lib/edit";
-import { modelFileName, readModelText, workbookFileName, writeModelText } from "../lib/model-io";
 import { loadSample } from "../lib/sample-model";
-import { evaluate, type Controls } from "../lib/valuation";
+import { evaluate, modelFileName, readModelText, workbookFileName, writeModelText, type Controls } from "@ballpark/engine";
 
 export default function Page() {
   const [model, setModel] = useState<Model>(() => loadSample());
@@ -63,7 +62,7 @@ export default function Page() {
     setExporting(true);
     try {
       // Loaded on demand: the Excel library is large and most visits never export.
-      const { buildWorkbook, workbookBytes } = await import("../lib/excel/build");
+      const { buildWorkbook, workbookBytes } = await import("@ballpark/excel");
       const built = await buildWorkbook(model, controls, { generatedOn: new Date().toISOString().slice(0, 10) });
       if (!built.ok) {
         setLoadProblems([`Could not export to Excel: ${built.message}`]);

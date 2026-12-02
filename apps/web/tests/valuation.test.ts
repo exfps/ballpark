@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { edit, userEdited } from "../lib/edit";
 import { loadSample } from "../lib/sample-model";
-import { evaluate, type Controls } from "../lib/valuation";
+import { evaluate, type Controls } from "@ballpark/engine";
 
 const gordon: Controls = { method: "gordon", rateOverride: null };
 const exit: Controls = { method: "exit", rateOverride: null };

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { Controls, Evaluation } from "../lib/valuation";
+import type { Controls, Evaluation } from "@ballpark/engine";
 import { fmtMultiple, fmtNumber, fmtPct, fmtPrice } from "../lib/format";
 import { Section, Segmented } from "./ui";
 

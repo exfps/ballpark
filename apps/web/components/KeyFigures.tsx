@@ -1,5 +1,5 @@
 import type { Model } from "@ballpark/engine";
-import type { Controls, Evaluation } from "../lib/valuation";
+import type { Controls, Evaluation } from "@ballpark/engine";
 import { fmtMultiple, fmtNumber, fmtPct, fmtPrice } from "../lib/format";
 
 /**

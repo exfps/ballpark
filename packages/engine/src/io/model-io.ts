@@ -1,4 +1,4 @@
-import { parseModel, type Model } from "@ballpark/engine";
+import { parseModel, type Model } from "../schema/model";
 
 export type LoadResult = { ok: true; model: Model } | { ok: false; problems: string[] };
 

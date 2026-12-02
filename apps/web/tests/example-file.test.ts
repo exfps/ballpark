@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readModelText, writeModelText } from "../lib/model-io";
+import { readModelText, writeModelText } from "@ballpark/engine";
 import { loadSample } from "../lib/sample-model";
 
 const file = resolve(__dirname, "../../../examples/sample-model.json");
