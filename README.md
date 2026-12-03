@@ -20,7 +20,7 @@ The figures shown are invented sample data for a fictional company. They are not
 
 ![Overview, dark theme](screenshots/overview-dark.png)
 
-Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). Narrow screens: [screenshots/mobile-light.png](screenshots/mobile-light.png).
+CLI report: [screenshots/cli-value.png](screenshots/cli-value.png). Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). Narrow screens: [screenshots/mobile-light.png](screenshots/mobile-light.png).
 
 ## What exists today
 
