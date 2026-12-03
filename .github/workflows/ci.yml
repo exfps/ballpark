@@ -27,3 +27,7 @@ jobs:
       - run: pnpm typecheck
 
       - run: pnpm test
+
+      # The command-line tool is one bundled file; check it runs on its own.
+      - run: pnpm build:cli
+      - run: node packages/cli/dist/ballpark.mjs value examples/sample-model.json > /dev/null

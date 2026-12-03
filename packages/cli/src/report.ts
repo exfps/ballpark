@@ -1,0 +1,107 @@
+import type { Evaluation, Method, Model } from "@ballpark/engine";
+
+const nf = (digits: number) => new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const N0 = nf(0);
+const N2 = nf(2);
+
+export const money = (n: number | null | undefined): string =>
+  n === null || n === undefined ? "n/m" : n < 0 ? `(${N0.format(-n)})` : N0.format(n);
+export const price = (n: number | null | undefined): string => (n === null || n === undefined ? "n/m" : N2.format(n));
+export const pct = (n: number | null | undefined, digits = 1): string =>
+  n === null || n === undefined ? "n/m" : `${nf(digits).format(n * 100)}%`;
+export const mult = (n: number | null | undefined): string => (n === null || n === undefined ? "n/m" : `${nf(1).format(n)}x`);
+
+const pad = (s: string, w: number) => s.padStart(w);
+
+/** Rows of cells, first column left-aligned and the rest right-aligned. */
+function table(rows: string[][], firstWidth: number, colWidth: number): string[] {
+  return rows.map((r) => r.map((c, i) => (i === 0 ? c.padEnd(firstWidth) : pad(c, colWidth))).join("  ").trimEnd());
+}
+
+export function renderReport(model: Model, ev: Evaluation, method: Method): string {
+  const m = model.meta;
+  const unit = `${m.currency} ${m.unit}`;
+  const lines: string[] = [];
+  const methodName = method === "gordon" ? "perpetual growth" : "exit multiple";
+  lines.push(`${m.name}${m.ticker ? ` (${m.ticker})` : ""}`);
+  lines.push(`Valuation date ${m.valuationDate}, fiscal year end ${m.fiscalYearEnd}, ${unit}`);
+  lines.push(`Terminal value: ${methodName}. Discount rate ${pct(ev.rate, 2)} (${ev.rateSource === "override" ? "override" : "WACC"})`);
+  lines.push("");
+
+  const other = method === "gordon" ? ev.terminal.impliedExitMultiple : ev.terminal.impliedGrowth;
+  const keys: [string, string][] = [
+    ["Enterprise value", money(ev.terminal.enterpriseValue)],
+    ["Equity value", money(ev.bridge.equityValue)],
+    ["Value per share", ev.perShare === null ? `n/m${ev.perShareNote ? ` (${ev.perShareNote})` : ""}` : `${price(ev.perShare)}  diluted, treasury stock method`],
+    ["Terminal value share of EV", pct(ev.terminal.terminalValueShare)],
+    [method === "gordon" ? "Implied exit multiple" : "Implied perpetual growth", method === "gordon" ? mult(other) : pct(other, 2)],
+  ];
+  for (const [k, v] of keys) lines.push(`${k.padEnd(28)}${v}`);
+  lines.push("");
+
+  lines.push(`Projected cash flows (${unit})`);
+  const yrs = ev.dcf.years;
+  const head = ["", ...yrs.map((y) => `${y.year}E`)];
+  const row = (label: string, pick: (y: (typeof yrs)[number]) => number) => [label, ...yrs.map((y) => money(pick(y)))];
+  lines.push(
+    ...table(
+      [
+        head,
+        row("Revenue", (y) => y.revenue),
+        row("EBITDA", (y) => y.ebitda),
+        row("EBIT", (y) => y.ebit),
+        row("Taxes", (y) => -y.taxes),
+        row("NOPAT", (y) => y.nopat),
+        row("D&A", (y) => y.da),
+        row("Capex", (y) => -y.capex),
+        row("Change in working capital", (y) => -y.deltaNwc),
+        row("Unlevered free cash flow", (y) => y.ufcf),
+        row("Present value", (y) => y.presentValue),
+      ],
+      28,
+      9,
+    ),
+  );
+  lines.push("");
+
+  const g = ev.grid;
+  const axisLabel = method === "gordon" ? "perpetual growth rate" : "exit multiple";
+  const colText = (v: number) => (method === "gordon" ? pct(v, 1) : mult(v));
+  lines.push(`Sensitivity: value per share (down: discount rate, across: ${axisLabel})`);
+  lines.push(
+    ...table(
+      [["", ...g.columns.map(colText)], ...g.rates.map((r, i) => [pct(r, 2), ...g.cells[i]!.map((c) => (c.ok ? price(c.perShare) : "n/m"))])],
+      28,
+      9,
+    ),
+  );
+  lines.push("");
+
+  lines.push("Value per share by method (low, median or base, high)");
+  const ft = ev.football.map((f) => [f.label, price(f.low), price(f.mid), price(f.high)]);
+  lines.push(...table(ft.length > 0 ? ft : [["No ranges available", "", "", ""]], 28, 9));
+  lines.push("");
+  lines.push("Research tool, not investment advice. Results depend entirely on the assumptions in the model file.");
+  return lines.join("\n");
+}
+
+/** The figures a script is most likely to want, as plain JSON. */
+export function summary(model: Model, ev: Evaluation, method: Method) {
+  return {
+    company: model.meta.name,
+    ticker: model.meta.ticker ?? null,
+    valuationDate: model.meta.valuationDate,
+    currency: model.meta.currency,
+    unit: model.meta.unit,
+    method,
+    discountRate: ev.rate,
+    discountRateSource: ev.rateSource,
+    enterpriseValue: ev.terminal.enterpriseValue,
+    equityValue: ev.bridge.equityValue,
+    valuePerShare: ev.perShare,
+    terminalValueShare: ev.terminal.terminalValueShare,
+    impliedExitMultiple: ev.terminal.impliedExitMultiple ?? null,
+    impliedPerpetualGrowth: ev.terminal.impliedGrowth ?? null,
+    football: ev.football.map((f) => ({ id: f.id, label: f.label, low: f.low, mid: f.mid, high: f.high })),
+  };
+}

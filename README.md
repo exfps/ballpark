@@ -35,8 +35,9 @@ Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). N
 - `bridgeToEquity`: enterprise value to equity value, and value per diluted share by the treasury stock method (solved exactly, not by iteration).
 - `computeComps` and `impliedFromComps`: EV/EBITDA, EV/Sales and P/E per peer, summary statistics (mean, median, quartiles) and implied values for a target. Non-positive denominators are excluded with a recorded reason.
 - `sensitivityGrid`: enterprise value over discount rate x terminal growth, or discount rate x exit multiple. Each cell is a full DCF run.
-- Excel export (`apps/web/lib/excel`): inputs with their sources, WACC, DCF, equity bridge, both sensitivity grids, peer table and football-field values as formulas, plus a reconciliation sheet against the on-screen figures. Tests have LibreOffice recalculate every formula and compare it with the engine (section 11 of the methodology).
-- 163 tests (Vitest): 123 for the engine and 40 for the interface, model files and Excel export. Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
+- Excel export (`packages/excel`): inputs with their sources, WACC, DCF, equity bridge, both sensitivity grids, peer table and football-field values as formulas, plus a reconciliation sheet against the on-screen figures. Tests have LibreOffice recalculate every formula and compare it with the engine (section 11 of the methodology).
+- A command-line tool (`packages/cli`): `ballpark validate`, `value` and `export` run a model file without a browser. It builds to one file that needs only Node.
+- 174 tests (Vitest): 131 for the engine, 12 for the Excel export, 11 for the command line and 20 for the interface and example file. Most expected values come from an independent script applying the formulas in [docs/methodology.md](docs/methodology.md). Separately, the engine reproduces printed results from three published worked examples: two full valuations and one partial check (see section 8 of the methodology).
 
 The discount rate is a parameter of `computeDcf`; pass it the result of `computeWacc` or any rate you choose.
 
@@ -50,7 +51,9 @@ Excel export uses [ExcelJS](https://github.com/exceljs/exceljs), loaded only whe
 
 ```
 ballpark/
-├── packages/engine/    calculation engine (no UI dependencies)
+├── packages/engine/    calculation engine, valuation pipeline, model file reader and writer
+├── packages/excel/     Excel workbook builder (formulas, verified against the engine)
+├── packages/cli/       command-line tool, bundled to a single file
 ├── apps/web/           Next.js interface over the engine
 ├── docs/               architecture, methodology, user guide
 ├── examples/           sample-model.json, a complete fictional model to copy
@@ -78,6 +81,25 @@ pnpm --filter @ballpark/web dev
 ```
 
 Then open http://localhost:3000. For a production build, run `pnpm --filter @ballpark/web build` and then `pnpm --filter @ballpark/web start`.
+
+## Command line
+
+The same engine runs without a browser. Build the single-file tool once:
+
+```bash
+pnpm build:cli
+node packages/cli/dist/ballpark.mjs --help
+```
+
+```bash
+ballpark validate model.json                  # list every problem with its field path
+ballpark value model.json                     # key figures, cash flows, sensitivity, value ranges
+ballpark value model.json --method exit --rate 0.09
+ballpark value model.json --json              # the main figures as JSON, for scripts
+ballpark export model.json -o meridian.xlsx   # Excel workbook with live formulas
+```
+
+`dist/ballpark.mjs` contains everything it needs, so you can copy it anywhere with Node 20 or later and run it with `node ballpark.mjs`. The exit code is 0 on success and 1 for a bad file, bad option or a model that cannot be valued, so it works in scripts. The numbers come from the same engine as the interface.
 
 ## Hosting it as a static site
 

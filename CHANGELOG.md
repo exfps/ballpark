@@ -23,6 +23,10 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Load and save a model as JSON in the interface, with validation errors listed by field path. `examples/sample-model.json` and `docs/model-format.md`.
 - Excel export with live formulas (inputs with sources, WACC, DCF, bridge, sensitivity grids, comps, football-field values, reconciliation). The treasury stock method is solved in closed form inside the workbook. Verified by LibreOffice recalculation against the engine across nine scenarios.
 - `.nvmrc` and a LibreOffice step in CI.
+- Command-line tool (`packages/cli`): `validate`, `value` (text report or `--json`) and `export`, bundled to a single file that runs with Node alone. CI builds it and runs it on the example model.
+
+### Changed
+- Valuation pipeline and model file reader and writer moved from `apps/web` into `packages/engine`, and the Excel builder into `packages/excel`, so the web app and the command line share one implementation.
 - Static export (`pnpm --filter @ballpark/web build:static`) with a configurable base path (`BALLPARK_BASE_PATH`), so the interface can be hosted from a sub-path such as `/software/ballpark`.
 
 ### Changed

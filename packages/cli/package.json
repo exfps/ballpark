@@ -1,0 +1,24 @@
+{
+  "name": "@ballpark/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Command-line interface for ballpark: validate a model, print a valuation, export to Excel.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "ballpark": "./dist/ballpark.mjs" },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ballpark/engine": "workspace:*",
+    "@ballpark/excel": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

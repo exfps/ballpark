@@ -41,6 +41,16 @@ The workbook has live formulas, so you can change an input in Excel and everythi
 
 Limits of the file: the number of option tranches is fixed when you export, there is no chart (the football field is a table), and a negative EBIT earns no tax credit. The About sheet repeats these.
 
+## Command line
+
+Everything above except editing is also available from a terminal, using the same model file. Run `pnpm build:cli`, then `node packages/cli/dist/ballpark.mjs`:
+
+- `validate model.json` checks the file and lists every problem with its field path.
+- `value model.json` prints the key figures, projected cash flows, the per-share sensitivity grid and the value range by method. Add `--method exit` or `--rate 0.09` to change the terminal value method or discount rate, or `--json` for the main figures as JSON.
+- `export model.json -o out.xlsx` writes the same Excel workbook as the button in the interface.
+
+The command exits with 1 if the file is invalid or the model cannot be valued (for example terminal growth at or above the discount rate), and prints the reason.
+
 ## Limits
 
 This is a research tool. It does not give investment advice. Edits are not saved unless you save the model file. See docs/methodology.md for formulas and the limitations of each calculation.
