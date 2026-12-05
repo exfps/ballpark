@@ -50,6 +50,8 @@ export type Evaluation = {
   implied: ImpliedValuation;
   target: { year: number; ebitda: number; sales: number; netIncome: number | null };
   football: FootballRow[];
+  /** Market price and how far the DCF value per share sits from it, when the model has a price. */
+  market: { price: number; asOf: string; source: string; gapToPrice: number | null } | null;
   trace: TraceLine[];
 };
 
@@ -232,6 +234,14 @@ export function evaluate(model: Model, controls: Controls): EvaluationResult {
       implied,
       target,
       football,
+      market: model.marketPrice
+        ? {
+            price: model.marketPrice.value,
+            asOf: model.marketPrice.asOf,
+            source: model.marketPrice.source,
+            gapToPrice: perShare === null ? null : perShare / model.marketPrice.value - 1,
+          }
+        : null,
       trace: [...(waccResult?.trace ?? []), ...dcf.trace, ...b.value.trace],
     },
   };

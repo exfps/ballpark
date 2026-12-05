@@ -34,6 +34,10 @@ export function renderReport(model: Model, ev: Evaluation, method: Method): stri
     ["Equity value", money(ev.bridge.equityValue)],
     ["Value per share", ev.perShare === null ? `n/m${ev.perShareNote ? ` (${ev.perShareNote})` : ""}` : `${price(ev.perShare)}  diluted, treasury stock method`],
     ["Terminal value share of EV", pct(ev.terminal.terminalValueShare)],
+    ...(ev.market
+      ? ([["Market price", `${price(ev.market.price)}  ${m.valuationDate === ev.market.asOf ? "" : `as of ${ev.market.asOf}`}`.trimEnd()],
+          ["DCF value vs market", ev.market.gapToPrice === null ? "n/m" : `${ev.market.gapToPrice >= 0 ? "+" : "-"}${pct(Math.abs(ev.market.gapToPrice), 1)}`]] as [string, string][])
+      : []),
     [method === "gordon" ? "Implied exit multiple" : "Implied perpetual growth", method === "gordon" ? mult(other) : pct(other, 2)],
   ];
   for (const [k, v] of keys) lines.push(`${k.padEnd(28)}${v}`);
@@ -102,6 +106,8 @@ export function summary(model: Model, ev: Evaluation, method: Method) {
     terminalValueShare: ev.terminal.terminalValueShare,
     impliedExitMultiple: ev.terminal.impliedExitMultiple ?? null,
     impliedPerpetualGrowth: ev.terminal.impliedGrowth ?? null,
+    marketPrice: ev.market?.price ?? null,
+    dcfVersusMarket: ev.market?.gapToPrice ?? null,
     football: ev.football.map((f) => ({ id: f.id, label: f.label, low: f.low, mid: f.mid, high: f.high })),
   };
 }

@@ -1,6 +1,6 @@
 # Model file format
 
-A model is one JSON file. Ballpark validates it when you load it and lists every problem with its path, so a mistake in a hand-edited file points at the field. `examples/sample-model.json` is a complete, valid file for a fictional company; the quickest way to value a real company is to copy it and replace the values.
+A model is one JSON file. Ballpark validates it when you load it and lists every problem with its path, so a mistake in a hand-edited file points at the field. `examples/colgate-palmolive.json` is a complete, valid file (Colgate-Palmolive, 2026-12-03); the quickest way to value a real company is to copy it and replace the values.
 
 ## Sourced numbers
 
@@ -19,6 +19,7 @@ Every input is an object with a value, a source and a date:
 | `schemaVersion` | Currently `1`. |
 | `meta` | `name`, `ticker`, `currency`, `unit` (for example "millions"), `valuationDate`, `fiscalYearEnd` as `MM-DD`. |
 | `settings` | `midYearConvention`: true or false. |
+| `marketPrice` | Optional sourced number: the target's last traded price. When present, the interface and command line show it next to the DCF value per share and the gap between them. |
 | `historicals` | One entry per year: `year`, and sourced `revenue`, `ebit`, `da`, `capex`. `netIncome` is optional but needed for the P/E row. The year before the first forecast year must be present, because its revenue is the starting point. |
 | `assumptions` | `years` (forecast length), and one sourced `revenueGrowth` and `ebitMargin` per forecast year, plus `daPctRevenue`, `capexPctRevenue`, `nwcPctIncrementalRevenue` and `taxRate`. |
 | `wacc` | `riskFree`, `equityRiskPremium`, `beta` (`kind` is `levered` or `unlevered`, plus a sourced `value`), `preTaxCostOfDebt`, `targetDebtToCapital`. `sizePremium` and `countryRiskPremium` are optional. |

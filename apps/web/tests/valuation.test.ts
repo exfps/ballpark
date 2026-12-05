@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { edit, userEdited } from "../lib/edit";
-import { loadSample } from "../lib/sample-model";
+import { loadDefault } from "../lib/default-model";
 import { evaluate, type Controls } from "@ballpark/engine";
 
 const gordon: Controls = { method: "gordon", rateOverride: null };
 const exit: Controls = { method: "exit", rateOverride: null };
 
-function ok(model = loadSample(), c: Controls = gordon) {
+function ok(model = loadDefault(), c: Controls = gordon) {
   const r = evaluate(model, c);
   if (!r.ok) throw new Error(`${r.code}: ${r.message}`);
   return r.value;
 }
 
-describe("evaluate: the sample model", () => {
+describe("evaluate: the default model", () => {
   it("produces a complete valuation", () => {
     const v = ok();
     expect(v.rateSource).toBe("wacc");
@@ -25,7 +25,7 @@ describe("evaluate: the sample model", () => {
 
   it("makes the sensitivity centre cell equal the headline figures", () => {
     for (const c of [gordon, exit]) {
-      const v = ok(loadSample(), c);
+      const v = ok(loadDefault(), c);
       const centre = v.grid.cells[2]![2]!;
       if (!centre.ok) throw new Error("centre cell failed");
       expect(centre.enterpriseValue).toBe(v.terminal.enterpriseValue);
@@ -42,7 +42,7 @@ describe("evaluate: the sample model", () => {
 
   it("builds an ordered football field with each range low <= mid <= high", () => {
     const v = ok();
-    expect(v.football.map((r) => r.id)).toEqual(["dcf-gordon", "dcf-exit", "ev-ebitda", "ev-sales", "pe"]);
+    expect(v.football.map((r) => r.id)).toEqual(["dcf-gordon", "dcf-exit", "ev-ebitda", "ev-sales"]);
     for (const r of v.football) {
       expect(r.low).toBeLessThanOrEqual(r.high);
       if (r.mid !== null) {
@@ -56,7 +56,7 @@ describe("evaluate: the sample model", () => {
     const v = ok();
     expect(v.otherTerminal.ok).toBe(true);
     expect(v.terminal.impliedExitMultiple).not.toBeNull();
-    const w = ok(loadSample(), exit);
+    const w = ok(loadDefault(), exit);
     expect(w.terminal.impliedGrowth).not.toBeNull();
   });
 
@@ -70,13 +70,13 @@ describe("evaluate: the sample model", () => {
 
 describe("evaluate: controls and failure", () => {
   it("uses an override rate when given", () => {
-    const v = ok(loadSample(), { method: "gordon", rateOverride: 0.1 });
+    const v = ok(loadDefault(), { method: "gordon", rateOverride: 0.1 });
     expect(v.rate).toBe(0.1);
     expect(v.rateSource).toBe("override");
   });
 
   it("returns an error, not a number, when growth is not below the rate", () => {
-    const r = evaluate(loadSample(), { method: "gordon", rateOverride: 0.02 });
+    const r = evaluate(loadDefault(), { method: "gordon", rateOverride: 0.02 });
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.code).toBe("GROWTH_NOT_BELOW_DISCOUNT_RATE");
@@ -86,7 +86,7 @@ describe("evaluate: controls and failure", () => {
   });
 
   it("still evaluates the exit method when growth is not below the rate", () => {
-    const r = evaluate(loadSample(), { method: "exit", rateOverride: 0.02 });
+    const r = evaluate(loadDefault(), { method: "exit", rateOverride: 0.02 });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.otherTerminal.ok).toBe(false);
   });
@@ -94,14 +94,14 @@ describe("evaluate: controls and failure", () => {
 
 describe("edits", () => {
   it("rejects an invalid entry and leaves the original untouched", () => {
-    const m = loadSample();
+    const m = loadDefault();
     const r = edit(m, (d) => void (d.assumptions.taxRate.value = 1.5));
     expect(r.ok).toBe(false);
-    expect(m.assumptions.taxRate.value).toBe(0.24);
+    expect(m.assumptions.taxRate.value).toBe(0.255);
   });
 
   it("accepts a valid entry and returns a new model", () => {
-    const m = loadSample();
+    const m = loadDefault();
     const r = edit(m, (d) => userEdited(d.terminal.growth, 0.02, "2026-11-28"));
     if (!r.ok) throw new Error("rejected");
     expect(r.model.terminal.growth.value).toBe(0.02);
@@ -109,29 +109,29 @@ describe("edits", () => {
   });
 
   it("stamps provenance on an edit and keeps the previous source in the note", () => {
-    const m = loadSample();
+    const m = loadDefault();
     const r = edit(m, (d) => userEdited(d.terminal.growth, 0.02, "2026-11-28"));
     if (!r.ok) throw new Error("rejected");
     const g = r.model.terminal.growth;
     expect(g.source).toBe("Entered in the interface");
     expect(g.asOf).toBe("2026-11-28");
-    expect(g.note).toContain("Illustrative sample (fictional)");
+    expect(g.note).toContain("Ballpark author assumption");
     // A second edit keeps the original note rather than overwriting it with the first edit.
     const r2 = edit(r.model, (d) => userEdited(d.terminal.growth, 0.021, "2026-11-29"));
     if (!r2.ok) throw new Error("rejected");
-    expect(r2.model.terminal.growth.note).toContain("Illustrative sample (fictional)");
+    expect(r2.model.terminal.growth.note).toContain("Ballpark author assumption");
   });
 
   it("changes the valuation in the expected direction", () => {
     const base = ok().terminal.enterpriseValue;
-    const r = edit(loadSample(), (d) => userEdited(d.terminal.growth, 0.03, "2026-11-28"));
+    const r = edit(loadDefault(), (d) => userEdited(d.terminal.growth, 0.03, "2026-11-28"));
     if (!r.ok) throw new Error("rejected");
     expect(ok(r.model).terminal.enterpriseValue).toBeGreaterThan(base);
   });
 
   it("excluding a peer changes the statistics count", () => {
     const before = ok().comps.stats.evToEbitda;
-    const r = edit(loadSample(), (d) => void (d.comps.excluded = [...d.comps.excluded, "ALDR"]));
+    const r = edit(loadDefault(), (d) => void (d.comps.excluded = [...d.comps.excluded, "CLX"]));
     if (!r.ok) throw new Error("rejected");
     const after = ok(r.model).comps.stats.evToEbitda;
     if (!before.ok || !after.ok) throw new Error("stats failed");

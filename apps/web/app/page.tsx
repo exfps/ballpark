@@ -11,14 +11,14 @@ import { Sensitivity } from "../components/Sensitivity";
 import { Trace } from "../components/Trace";
 import { Bridge, Projections, TerminalValue } from "../components/ValuationSections";
 import { edit } from "../lib/edit";
-import { loadSample } from "../lib/sample-model";
+import { loadDefault } from "../lib/default-model";
 import { evaluate, modelFileName, readModelText, workbookFileName, writeModelText, type Controls } from "@ballpark/engine";
 
 export default function Page() {
-  const [model, setModel] = useState<Model>(() => loadSample());
+  const [model, setModel] = useState<Model>(() => loadDefault());
   const [controls, setControls] = useState<Controls>({ method: "gordon", rateOverride: null });
   const [rejected, setRejected] = useState<string | null>(null);
-  const [isSample, setIsSample] = useState(true);
+  const [isDefault, setIsDefault] = useState(true);
   const [loadProblems, setLoadProblems] = useState<string[]>([]);
   const [loadedName, setLoadedName] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -40,7 +40,7 @@ export default function Page() {
     if (r.ok) {
       setModel(r.model);
       setControls({ method: "gordon", rateOverride: null });
-      setIsSample(false);
+      setIsDefault(false);
       setLoadedName(fileName);
       setLoadProblems([]);
       setRejected(null);
@@ -86,10 +86,10 @@ export default function Page() {
     }
   };
 
-  const resetToSample = () => {
-    setModel(loadSample());
+  const resetToDefault = () => {
+    setModel(loadDefault());
     setControls({ method: "gordon", rateOverride: null });
-    setIsSample(true);
+    setIsDefault(true);
     setLoadedName(null);
     setLoadProblems([]);
     setRejected(null);
@@ -110,9 +110,9 @@ export default function Page() {
     <>
       <Masthead
         model={model}
-        sample={isSample}
+        ev={result.ok ? result.value : null}
         loadedName={loadedName}
-        actions={<ModelFile isSample={isSample} onLoad={loadFile} onSave={saveFile} onReset={resetToSample} onExport={() => void exportExcel()} canExport={result.ok} exporting={exporting} />}
+        actions={<ModelFile isDefault={isDefault} onLoad={loadFile} onSave={saveFile} onReset={resetToDefault} onExport={() => void exportExcel()} canExport={result.ok} exporting={exporting} />}
       />
       {loadProblems.length > 0 ? (
         <div className="wrap">
@@ -146,7 +146,7 @@ export default function Page() {
               <Bridge ev={result.value} model={model} />
               <Sensitivity ev={result.value} controls={controls} />
               <Comps ev={result.value} model={model} onToggleExcluded={toggleExcluded} />
-              <FootballField rows={result.value.football} base={result.value.perShare} />
+              <FootballField rows={result.value.football} base={result.value.perShare} market={result.value.market?.price ?? null} />
               <Trace lines={result.value.trace} />
             </>
           ) : (
@@ -156,7 +156,7 @@ export default function Page() {
           )}
           <footer className="foot">
             <p>
-              Research tool, not investment advice. Results depend entirely on the assumptions entered.{isSample ? " The figures in this sample are invented." : ""} Formulas and limitations are in docs/methodology.md.
+              Research tool, not investment advice. Results depend entirely on the assumptions entered. Formulas and limitations are in docs/methodology.md.
             </p>
           </footer>
         </main>

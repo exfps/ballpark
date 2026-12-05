@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Colgate-Palmolive Company",
+    "ticker": "CL",
+    "currency": "USD",
+    "unit": "millions",
+    "valuationDate": "2026-12-03",
+    "fiscalYearEnd": "12-31"
+  },
+  "settings": {
+    "midYearConvention": false
+  },
+  "marketPrice": {
+    "value": 98.46,
+    "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+    "asOf": "2026-12-03",
+    "note": "NYSE last price, 2026-12-03 close."
+  },
+  "historicals": [
+    {
+      "year": 2024,
+      "revenue": {
+        "value": 20100,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      },
+      "ebit": {
+        "value": 4353,
+        "source": "Colgate-Palmolive FY2025 Form 10-K (SEC, filed 2026-02-23)",
+        "asOf": "2025-12-31",
+        "note": "Non-GAAP operating profit; GAAP was 4,268 before restructuring charges."
+      },
+      "da": {
+        "value": 605,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      },
+      "capex": {
+        "value": 561,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      },
+      "netIncome": {
+        "value": 2890,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31",
+        "note": "GAAP, attributable to the company."
+      }
+    },
+    {
+      "year": 2025,
+      "revenue": {
+        "value": 20380,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      },
+      "ebit": {
+        "value": 4347,
+        "source": "Colgate-Palmolive FY2025 Form 10-K (SEC, filed 2026-02-23)",
+        "asOf": "2025-12-31",
+        "note": "Non-GAAP operating profit. GAAP was 3,306 after impairment, restructuring, ERISA litigation and acquisition costs."
+      },
+      "da": {
+        "value": 630,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      },
+      "capex": {
+        "value": 564,
+        "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+        "asOf": "2025-12-31"
+      }
+    }
+  ],
+  "assumptions": {
+    "years": 5,
+    "revenueGrowth": [
+      {
+        "value": 0.05,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2026: nine months reported plus Q4 consensus revenue, against 2025 net sales of 20,380."
+      },
+      {
+        "value": 0.025,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2027: sum of the four quarterly consensus revenue estimates."
+      },
+      {
+        "value": 0.035,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2028: quarterly consensus where available, extended."
+      },
+      {
+        "value": 0.035,
+        "source": "Ballpark author assumption",
+        "asOf": "2026-12-03",
+        "note": "Held at the 2028 rate."
+      },
+      {
+        "value": 0.03,
+        "source": "Ballpark author assumption",
+        "asOf": "2026-12-03",
+        "note": "Fades toward terminal growth."
+      }
+    ],
+    "ebitMargin": [
+      {
+        "value": 0.21,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2026: reported nine-month operating income plus Q4 consensus EBIT, rounded."
+      },
+      {
+        "value": 0.225,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2027: consensus EBIT of about 4.94 billion on consensus revenue."
+      },
+      {
+        "value": 0.23,
+        "source": "Analyst consensus (FinancialModelingPrep via Bigdata.com)",
+        "asOf": "2026-12-03",
+        "note": "2028: consensus EBIT margin for the first three quarters."
+      },
+      {
+        "value": 0.23,
+        "source": "Ballpark author assumption",
+        "asOf": "2026-12-03",
+        "note": "Held flat."
+      },
+      {
+        "value": 0.23,
+        "source": "Ballpark author assumption",
+        "asOf": "2026-12-03",
+        "note": "Held flat."
+      }
+    ],
+    "daPctRevenue": {
+      "value": 0.031,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2025-12-31",
+      "note": "FY2025: depreciation and amortization of 630 on net sales of 20,380."
+    },
+    "capexPctRevenue": {
+      "value": 0.03,
+      "source": "Ballpark author assumption",
+      "asOf": "2026-12-03",
+      "note": "Between the FY2025 ratio (2.8%) and the 2021-2025 average (3.3%)."
+    },
+    "nwcPctIncrementalRevenue": {
+      "value": 0.08,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2025-12-31",
+      "note": "FY2025 receivables plus inventory less payables, 1,620, as a share of net sales."
+    },
+    "taxRate": {
+      "value": 0.255,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2025-12-31",
+      "note": "Average effective rate 2023-2025 (27.6%, 22.9%, 26.1%)."
+    }
+  },
+  "wacc": {
+    "riskFree": {
+      "value": 0.0507,
+      "source": "U.S. 10-year Treasury constant maturity (FRED DGS10)",
+      "asOf": "2026-12-02"
+    },
+    "equityRiskPremium": {
+      "value": 0.0423,
+      "source": "Damodaran implied ERP, start of 2026 (histimpl)",
+      "asOf": "2026-01-01"
+    },
+    "beta": {
+      "kind": "unlevered",
+      "value": {
+        "value": 0.74,
+        "source": "Damodaran Household Products (US), 110 firms, unlevered beta corrected for cash",
+        "asOf": "2026-01-01"
+      }
+    },
+    "preTaxCostOfDebt": {
+      "value": 0.0577,
+      "source": "Risk-free rate plus Damodaran A+ default spread of 0.70%; S&P issuer rating A+ (April 2025)",
+      "asOf": "2026-12-03"
+    },
+    "targetDebtToCapital": {
+      "value": 0.1,
+      "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+      "asOf": "2026-12-03",
+      "note": "Debt and leases of about 8.3 billion against a market capitalization of about 78.3 billion."
+    }
+  },
+  "terminal": {
+    "growth": {
+      "value": 0.025,
+      "source": "Ballpark author assumption",
+      "asOf": "2026-12-03",
+      "note": "Below the risk-free rate and long-run nominal growth."
+    },
+    "exitMultiple": {
+      "value": 15,
+      "source": "Ballpark author assumption",
+      "asOf": "2026-12-03",
+      "note": "EV/EBITDA. Below Colgate's current multiple of about 16.7x on 2026 EBITDA and near P&G's 15.6x."
+    }
+  },
+  "bridge": {
+    "debt": {
+      "value": 7710,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2026-09-30",
+      "note": "Notes payable 532 plus long-term debt 7,180."
+    },
+    "leases": {
+      "value": 566,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2025-12-31",
+      "note": "Current 118 plus non-current 448 lease obligations at year end."
+    },
+    "minorityInterest": {
+      "value": 352,
+      "source": "FinancialModelingPrep statements via Bigdata.com tearsheet",
+      "asOf": "2026-09-30"
+    },
+    "preferred": {
+      "value": 0,
+      "source": "Colgate-Palmolive Q3 2026 Form 10-Q (SEC, filed 2026-10-30)",
+      "asOf": "2026-09-30"
+    },
+    "cash": {
+      "value": 1527,
+      "source": "Colgate-Palmolive Q3 2026 Form 10-Q (SEC, filed 2026-10-30)",
+      "asOf": "2026-09-30",
+      "note": "Cash and cash equivalents."
+    },
+    "investments": {
+      "value": 0,
+      "source": "Colgate-Palmolive Q3 2026 Form 10-Q (SEC, filed 2026-10-30)",
+      "asOf": "2026-09-30"
+    },
+    "shares": {
+      "basic": {
+        "value": 794.920513,
+        "source": "Colgate-Palmolive Q3 2026 Form 10-Q (SEC, filed 2026-10-30)",
+        "asOf": "2026-09-30",
+        "note": "Shares outstanding on the 10-Q cover, 2026-09-30."
+      },
+      "options": [
+        {
+          "count": {
+            "value": 12.619,
+            "source": "Colgate-Palmolive FY2025 Form 10-K (SEC, filed 2026-02-23)",
+            "asOf": "2025-12-31",
+            "note": "Options outstanding at 2025-12-31, in millions. Of these 10.174 are exercisable."
+          },
+          "strike": {
+            "value": 79,
+            "source": "Colgate-Palmolive FY2025 Form 10-K (SEC, filed 2026-02-23)",
+            "asOf": "2025-12-31",
+            "note": "Weighted-average exercise price."
+          }
+        }
+      ],
+      "rsus": {
+        "value": 2.988,
+        "source": "Colgate-Palmolive FY2025 Form 10-K (SEC, filed 2026-02-23)",
+        "asOf": "2025-12-31",
+        "note": "2,058 restricted stock units plus 930 performance units, thousands, at 2025-12-31."
+      }
+    }
+  },
+  "comps": {
+    "peers": [
+      {
+        "name": "Procter & Gamble",
+        "ticker": "PG",
+        "price": {
+          "value": 175.13,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03"
+        },
+        "sharesOutstanding": {
+          "value": 2317.7,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03",
+          "note": "Market capitalization of 405.91 billion divided by the price."
+        },
+        "debt": {
+          "value": 35030,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30",
+          "note": "Includes leases."
+        },
+        "cash": {
+          "value": 9940,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "minorityInterest": {
+          "value": 230,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "ebitda": {
+          "value": 24410,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "sales": {
+          "value": 87030,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "netIncome": {
+          "value": 16050,
+          "source": "Procter & Gamble FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        }
+      },
+      {
+        "name": "Church & Dwight",
+        "ticker": "CHD",
+        "price": {
+          "value": 113.48,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03"
+        },
+        "sharesOutstanding": {
+          "value": 236,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03",
+          "note": "Market capitalization of 26.78 billion divided by the price."
+        },
+        "debt": {
+          "value": 2210,
+          "source": "Church & Dwight FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "cash": {
+          "value": 409,
+          "source": "Church & Dwight FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "ebitda": {
+          "value": 1300,
+          "source": "Church & Dwight FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "sales": {
+          "value": 6200,
+          "source": "Church & Dwight FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "netIncome": {
+          "value": 737,
+          "source": "Church & Dwight FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        }
+      },
+      {
+        "name": "The Clorox Company",
+        "ticker": "CLX",
+        "price": {
+          "value": 111.99,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03"
+        },
+        "sharesOutstanding": {
+          "value": 121.2,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03",
+          "note": "Market capitalization of 13.57 billion divided by the price."
+        },
+        "debt": {
+          "value": 5520,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30",
+          "note": "Raised to fund the GOJO acquisition."
+        },
+        "cash": {
+          "value": 143,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "minorityInterest": {
+          "value": 162,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "ebitda": {
+          "value": 1170,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30",
+          "note": "As reported. Includes charges, and only part of a year of the acquired business."
+        },
+        "sales": {
+          "value": 6720,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        },
+        "netIncome": {
+          "value": 587,
+          "source": "Clorox FY2026 (June) (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2026-06-30"
+        }
+      },
+      {
+        "name": "Kimberly-Clark",
+        "ticker": "KMB",
+        "price": {
+          "value": 109.56,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03"
+        },
+        "sharesOutstanding": {
+          "value": 332.6,
+          "source": "Bigdata.com company tearsheet (FinancialModelingPrep quote)",
+          "asOf": "2026-12-03",
+          "note": "Market capitalization of 36.44 billion divided by the price. Predates the Kenvue share issue."
+        },
+        "debt": {
+          "value": 7300,
+          "source": "Kimberly-Clark FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "cash": {
+          "value": 688,
+          "source": "Kimberly-Clark FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "ebitda": {
+          "value": 3090,
+          "source": "Kimberly-Clark FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "sales": {
+          "value": 16450,
+          "source": "Kimberly-Clark FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        },
+        "netIncome": {
+          "value": 2020,
+          "source": "Kimberly-Clark FY2025 (FinancialModelingPrep statements via Bigdata.com tearsheet)",
+          "asOf": "2025-12-31"
+        }
+      }
+    ],
+    "excluded": [
+      "KMB"
+    ]
+  }
+}

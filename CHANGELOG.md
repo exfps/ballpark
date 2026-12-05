@@ -20,12 +20,15 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Web interface (`apps/web`): key figures bar, projections, terminal value cross-check, equity bridge, sensitivity grid, peer table, football field and audit trail, on a fictional sample model.
 - Optional historical net income in the model schema, used to apply peer P/E multiples to the target.
 
-- Load and save a model as JSON in the interface, with validation errors listed by field path. `examples/sample-model.json` and `docs/model-format.md`.
+- Load and save a model as JSON in the interface, with validation errors listed by field path. `examples/colgate-palmolive.json` and `docs/model-format.md`.
 - Excel export with live formulas (inputs with sources, WACC, DCF, bridge, sensitivity grids, comps, football-field values, reconciliation). The treasury stock method is solved in closed form inside the workbook. Verified by LibreOffice recalculation against the engine across nine scenarios.
 - `.nvmrc` and a LibreOffice step in CI.
+- Optional `marketPrice` in the model: shown in the header, key figures, football field and command-line report, with the gap between DCF value per share and the market.
 - Command-line tool (`packages/cli`): `validate`, `value` (text report or `--json`) and `export`, bundled to a single file that runs with Node alone. CI builds it and runs it on the example model.
 
 ### Changed
+- The interface opens on a real company, Colgate-Palmolive (valuation date 2026-12-03), with a source and date on every input; the fictional sample is removed. The example file is now `examples/colgate-palmolive.json`.
+- Dark theme is the default, with a light theme toggle that is remembered in the browser. Header, key figures and tables restyled in IBM Plex Sans and Mono.
 - Valuation pipeline and model file reader and writer moved from `apps/web` into `packages/engine`, and the Excel builder into `packages/excel`, so the web app and the command line share one implementation.
 - Static export (`pnpm --filter @ballpark/web build:static`) with a configurable base path (`BALLPARK_BASE_PATH`), so the interface can be hosted from a sub-path such as `/software/ballpark`.
 

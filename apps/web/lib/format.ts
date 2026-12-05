@@ -20,6 +20,14 @@ export function fmtPct(n: number | null | undefined, digits = 1): string {
   return v < 0 && !isZero ? `(${body}%)` : `${body}%`;
 }
 
+/** A signed percentage for a gap: +12.3% or -12.3%, never in brackets. */
+export function fmtGap(n: number | null | undefined, digits = 1): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return DASH;
+  const body = Math.abs(n * 100).toFixed(digits);
+  if (Number(body) === 0) return `${body}%`;
+  return `${n < 0 ? "\u2212" : "+"}${body}%`;
+}
+
 export function fmtMultiple(n: number | null | undefined, digits = 1): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return DASH;
   return `${n.toFixed(digits)}x`;

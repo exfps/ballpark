@@ -1,15 +1,16 @@
 # User guide
 
-The interface opens on a fictional sample company so every control can be tried safely. None of its figures are market data. To value a real company, load your own model file (see "Your own model" below).
+The interface opens on a valuation of Colgate-Palmolive dated 2026-12-03, with the source and date of every input shown beside it. Change any input and the valuation updates; the original is one click away. To value another company, load your own model file (see "Your own model" below).
 
 ## Your own model
 
 The buttons above the title work with files.
 
-- **Load model** reads a model JSON file. If the file is not valid, nothing changes and the problems are listed with their field paths. The file format is in [model-format.md](model-format.md); `examples/sample-model.json` is a complete example to copy.
+- **Load model** reads a model JSON file. If the file is not valid, nothing changes and the problems are listed with their field paths. The file format is in [model-format.md](model-format.md); `examples/colgate-palmolive.json` is a complete example to copy.
 - **Save model** downloads the model as it is now, including any edits you made, so you can come back to it. Nothing is stored in the browser or sent anywhere.
 - **Export to Excel** downloads a workbook of the current valuation. See "Excel export" below.
-- **Back to sample** returns to the built-in fictional company.
+- **Reset to Colgate-Palmolive** returns to the built-in model.
+- **Light** and **Dark** switch the theme. Dark is the default; the choice is remembered in this browser.
 
 ## Reading the page
 

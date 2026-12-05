@@ -4,7 +4,7 @@ An open-source tool for company valuation: a discounted cash flow (DCF) model an
 
 The name is deliberate. A valuation is a range, not a point, and the football-field chart is the main output.
 
-> **Status: early development.** The data model, the DCF core, WACC, the equity bridge, comparable-company multiples and sensitivity grids exist. A web interface exists and runs on an illustrative, fictional sample model. Loading your own model, SEC EDGAR import and Excel export do not exist yet. This README describes what is implemented today and lists what is planned under [Roadmap](#roadmap).
+> **Status: working, pre-release.** The engine, web interface, command line and Excel export are implemented and tested. The interface opens on a valuation of Colgate-Palmolive (NYSE: CL) built from filings and provider data dated 2026-12-03. SEC EDGAR import, scenarios and a PDF memo do not exist yet; see [Roadmap](#roadmap).
 
 ## Problem
 
@@ -14,13 +14,13 @@ Intended users: finance students and junior analysts.
 
 ## Screenshots
 
-The figures shown are invented sample data for a fictional company. They are not market data.
-
-![Overview, light theme](screenshots/overview-light.png)
+The figures are a snapshot of Colgate-Palmolive on 2026-12-03. Sources and dates for every input are in `examples/colgate-palmolive.json`.
 
 ![Overview, dark theme](screenshots/overview-dark.png)
 
-CLI report: [screenshots/cli-value.png](screenshots/cli-value.png). Full page: [screenshots/full-page-light.png](screenshots/full-page-light.png). Narrow screens: [screenshots/mobile-light.png](screenshots/mobile-light.png).
+![Overview, light theme](screenshots/overview-light.png)
+
+CLI report: [screenshots/cli-value.png](screenshots/cli-value.png). Full page: [screenshots/full-page-dark.png](screenshots/full-page-dark.png). Narrow screens: [screenshots/mobile-dark.png](screenshots/mobile-dark.png).
 
 ## What exists today
 
@@ -43,7 +43,7 @@ The discount rate is a parameter of `computeDcf`; pass it the result of `compute
 
 ## Technology stack
 
-TypeScript (strict), Zod, Vitest, pnpm workspaces, GitHub Actions. Interface: Next.js 15 and React 19, with hand-drawn SVG for the football field (no charting library) and self-hosted Newsreader and IBM Plex Sans fonts.
+TypeScript (strict), Zod, Vitest, pnpm workspaces, GitHub Actions. Interface: Next.js 15 and React 19, with hand-drawn SVG for the football field (no charting library) and self-hosted IBM Plex Sans and IBM Plex Mono fonts.
 
 Excel export uses [ExcelJS](https://github.com/exceljs/exceljs), loaded only when you click export.
 
@@ -56,7 +56,7 @@ ballpark/
 ├── packages/cli/       command-line tool, bundled to a single file
 ├── apps/web/           Next.js interface over the engine
 ├── docs/               architecture, methodology, user guide
-├── examples/           sample-model.json, a complete fictional model to copy
+├── examples/           colgate-palmolive.json, the complete model the interface opens on
 └── screenshots/        screenshots of the interface
 ```
 
@@ -72,7 +72,7 @@ pnpm install
 
 ## Valuing your own company
 
-Copy `examples/sample-model.json`, replace the values and the sources, and load it with **Load model** in the interface. Every number needs a source and a date; a file that omits them is rejected with the field path. [docs/model-format.md](docs/model-format.md) describes each field.
+Copy `examples/colgate-palmolive.json`, replace the values and the sources, and load it with **Load model** in the interface. Every number needs a source and a date; a file that omits them is rejected with the field path. [docs/model-format.md](docs/model-format.md) describes each field.
 
 ## Running the interface
 
@@ -137,7 +137,8 @@ Planned, not implemented:
 - The Excel export fixes the number of option tranches at export time. Its formulas are checked against LibreOffice, not Microsoft Excel itself. The football field is a table, not a chart.
 - The football-field ranges are sensitivity and percentile ranges, not confidence intervals.
 - Option and RSU terms are aggregate tranches; vesting, performance conditions and convertibles are not modelled.
-- Betas, rates and premiums are entered by the user; no market data is bundled.
+- The bundled Colgate-Palmolive model is a dated snapshot. Peer prices, consensus-derived growth and margins and balance sheet items from a data provider go stale and must be refreshed before the figures are relied on.
+- Peer multiples mix fiscal periods (Procter & Gamble and Clorox to June 2026, Church & Dwight and Kimberly-Clark to December 2025) and use reported rather than adjusted earnings, so they are rough.
 - Net operating losses and a full balance sheet are not modelled.
 - Published-example checks cover discounting, terminal value and the equity bridge. None tests the projection module, because the sources print free cash flow directly.
 - One published example (LIUC) uses a non-standard terminal value convention and is checked only in part.
@@ -145,7 +146,7 @@ Planned, not implemented:
 
 ## Data sources and attribution
 
-The only bundled data is the fictional sample company (Meridian Industrial Group and its peers). Its figures are invented and are marked as such in each source field. The engine's published-example tests use printed figures from three teaching sources, credited in section 8 of [docs/methodology.md](docs/methodology.md). No market data is bundled; rates, betas and peer figures are entered by the user with a source and date.
+The bundled model is Colgate-Palmolive on 2026-12-03. Each input names its source and date in the file. Colgate's non-GAAP operating profit, option and unit counts, share count and cash come from its FY2025 Form 10-K and Q3 2026 Form 10-Q on SEC EDGAR. Other statement figures, prices, market capitalizations and analyst consensus come from the Bigdata.com company tearsheet (FinancialModelingPrep data) and are rounded to $10 million. The risk-free rate is the 10-year Treasury constant maturity from FRED, the equity risk premium and Household Products beta come from Aswath Damodaran's January 2026 datasets, and the credit spread from his synthetic rating table. Projection assumptions marked "Ballpark author assumption" are the author's. Provider prices and consensus figures may carry redistribution terms; check them before republishing a modified file. The engine's published-example tests use printed figures from three teaching sources, credited in section 8 of [docs/methodology.md](docs/methodology.md).
 
 ## Security
 

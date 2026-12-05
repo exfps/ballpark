@@ -1,6 +1,6 @@
 import type { Model } from "@ballpark/engine";
 import type { Controls, Evaluation } from "@ballpark/engine";
-import { fmtMultiple, fmtNumber, fmtPct, fmtPrice } from "../lib/format";
+import { fmtGap, fmtMultiple, fmtNumber, fmtPct, fmtPrice } from "../lib/format";
 
 /**
  * Always visible. Terminal value share and the implied cross-check are shown
@@ -27,6 +27,17 @@ export function KeyFigures({ ev, controls, model }: { ev: Evaluation; controls: 
           <div className="value num">{fmtPrice(ev.perShare)}</div>
           <div className="sub">{ev.perShare === null ? (ev.perShareNote ?? "not meaningful") : "diluted, treasury stock method"}</div>
         </div>
+        {ev.market ? (
+          <div className="key">
+            <div className="label">Market price</div>
+            <div className="value num">{fmtPrice(ev.market.price)}</div>
+            <div className="sub">
+              {ev.market.gapToPrice === null
+                ? "no DCF value per share to compare"
+                : `DCF value is ${fmtGap(ev.market.gapToPrice)} against it`}
+            </div>
+          </div>
+        ) : null}
         <div className="key">
           <div className="label">Terminal value share of EV</div>
           <div className="value num">{fmtPct(t.terminalValueShare, 1)}</div>

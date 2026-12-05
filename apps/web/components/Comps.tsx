@@ -19,9 +19,9 @@ export function Comps({
   const stats = ev.comps.stats;
   const rows: { label: string; pick: (s: { mean: number; median: number; q1: number; q3: number; min: number; max: number }) => number }[] = [
     { label: "75th percentile", pick: (s) => s.q3 },
-    { label: "Mean", pick: (s) => s.mean },
     { label: "Median", pick: (s) => s.median },
     { label: "25th percentile", pick: (s) => s.q1 },
+    { label: "Mean", pick: (s) => s.mean },
   ];
   const cell = (k: "evToEbitda" | "evToSales" | "priceToEarnings", pick: (s: any) => number) => {
     const r = stats[k];
@@ -77,8 +77,8 @@ export function Comps({
                 </tr>
               );
             })}
-            {rows.map((r, i) => (
-              <tr key={r.label} className={i === 0 ? "total" : "sub"} style={i === 0 ? { borderTop: "1px solid var(--ink)" } : undefined}>
+            {rows.map((r) => (
+              <tr key={r.label} className={r.label === "Median" ? "total" : "sub"}>
                 <td className="left">{r.label}</td>
                 <td />
                 <td />

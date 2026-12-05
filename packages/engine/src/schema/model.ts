@@ -158,6 +158,8 @@ export const modelSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   meta,
   settings,
+  /** Optional. Last traded price of the target, shown next to the valuation. */
+  marketPrice: positiveNumber.optional(),
   historicals: z.array(historicalYear),
   assumptions,
   wacc,

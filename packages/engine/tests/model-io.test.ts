@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { MAX_MODEL_BYTES, evaluate, modelFileName, readModelText, writeModelText } from "../src";
 
-const exampleText = readFileSync(resolve(__dirname, "../../../examples/sample-model.json"), "utf8");
+const exampleText = readFileSync(resolve(__dirname, "../../../examples/colgate-palmolive.json"), "utf8");
 const SAMPLE_INPUT = JSON.parse(exampleText);
 
-function loadSample() {
+function loadDefault() {
   const r = readModelText(exampleText);
   if (!r.ok) throw new Error(r.problems.join("; "));
   return r.model;
@@ -14,7 +14,7 @@ function loadSample() {
 
 describe("readModelText", () => {
   it("round-trips the sample model without changing the valuation", () => {
-    const model = loadSample();
+    const model = loadDefault();
     const back = readModelText(writeModelText(model));
     expect(back.ok).toBe(true);
     if (!back.ok) return;
@@ -66,6 +66,6 @@ describe("readModelText", () => {
 
 describe("modelFileName", () => {
   it("builds a slug from the company name and valuation date", () => {
-    expect(modelFileName(loadSample())).toBe("meridian-industrial-group-2026-12-31.json");
+    expect(modelFileName(loadDefault())).toBe("colgate-palmolive-company-2026-12-03.json");
   });
 });

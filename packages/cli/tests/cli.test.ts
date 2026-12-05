@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { run, type Io } from "../src/main";
 
-const SAMPLE = resolve(__dirname, "../../../examples/sample-model.json");
+const SAMPLE = resolve(__dirname, "../../../examples/colgate-palmolive.json");
 const sampleText = readFileSync(SAMPLE, "utf8");
 
 function harness(files: Record<string, string> = { "m.json": sampleText }) {

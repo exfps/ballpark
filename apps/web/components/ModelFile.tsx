@@ -1,8 +1,9 @@
 "use client";
 import { useRef } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 type Props = {
-  isSample: boolean;
+  isDefault: boolean;
   onLoad: (text: string, fileName: string) => void;
   onSave: () => void;
   onReset: () => void;
@@ -12,7 +13,7 @@ type Props = {
 };
 
 /** Load, save and reset controls for the model file. */
-export function ModelFile({ isSample, onLoad, onSave, onReset, onExport, canExport, exporting }: Props) {
+export function ModelFile({ isDefault, onLoad, onSave, onReset, onExport, canExport, exporting }: Props) {
   const input = useRef<HTMLInputElement>(null);
 
   const pick = async (file: File | undefined) => {
@@ -29,7 +30,8 @@ export function ModelFile({ isSample, onLoad, onSave, onReset, onExport, canExpo
       <button type="button" onClick={onExport} disabled={!canExport || exporting}>
         {exporting ? "Preparing..." : "Export to Excel"}
       </button>
-      {isSample ? null : <button type="button" onClick={onReset}>Back to sample</button>}
+      {isDefault ? null : <button type="button" onClick={onReset}>Reset to Colgate-Palmolive</button>}
+      <ThemeToggle />
       <input
         ref={input}
         type="file"
